@@ -68,15 +68,18 @@ function FavouritesPage({ searchQuery = "", onSearchChange }) {
          </h2>
 
          {!hasFavourites ? (
-            <section className="empty-state-area" aria-label="Empty state area">
+            <section
+               className="empty-state-area"
+               aria-label={t("favourites.emptyAria")}
+            >
                <p>{t("favourites.empty")}</p>
             </section>
          ) : !hasResults ? (
             <section
                className="empty-state-area"
-               aria-label="No matching favourites"
+               aria-label={t("favourites.noMatchAria")}
             >
-               <p>No Pokémon match your filters.</p>
+               <p>{t("favourites.noMatch")}</p>
             </section>
          ) : (
             <>
