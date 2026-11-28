@@ -13,7 +13,10 @@
     "title": "お気に入り",
     "results_other": "保存したポケモン • お気に入り {{count}} 件",
     "resultsFiltered_other": "保存したポケモン • お気に入り {{count}} 件中 {{resultCount}} 件",
-    "empty": "お気に入りはまだありません。ポケモンを保存すると、ここに表示されます。"
+    "emptyAria": "空の状態の表示エリア",
+    "empty": "お気に入りはまだありません。ポケモンを保存すると、ここに表示されます。",
+    "noMatchAria": "一致するお気に入りはありません",
+    "noMatch": "フィルターに一致するポケモンはいません。"
   },
   "search": {
     "placeholder": "ポケモンを検索...",

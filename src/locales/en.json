@@ -15,7 +15,10 @@
     "results_other": "Your saved Pokémon • {{count}} favourites",
     "resultsFiltered_one": "Your saved Pokémon • {{resultCount}} of {{count}} favourite",
     "resultsFiltered_other": "Your saved Pokémon • {{resultCount}} of {{count}} favourites",
-    "empty": "No favourites yet. Save Pokémon to see them here."
+    "emptyAria": "Empty state area",
+    "empty": "No favourites yet. Save Pokémon to see them here.",
+    "noMatchAria": "No matching favourites",
+    "noMatch": "No Pokémon match your filters."
   },
   "search": {
     "placeholder": "Search Pokémon...",
