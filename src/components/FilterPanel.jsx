@@ -7,12 +7,12 @@ import { useTranslation } from "react-i18next";
 
 function FilterPanel({ filters }) {
   const { t } = useTranslation();
-  const typeLabel = (type) => t(`browse.filters.types.${type.toLowerCase()}`);
+  const typeLabel = (type) => t(`filters.types.${type.toLowerCase()}`);
   const categoryLabel = (category) =>
-    t(`browse.filters.categories.${category.toLowerCase()}`);
+    t(`filters.categories.${category.toLowerCase()}`);
   const generationLabel = (generation) => {
     const numeral = generation.split(" · ")[0];
-    return `${numeral} · ${t(`browse.filters.regions.${GENERATION_REGION_KEYS[generation]}`)}`;
+    return `${numeral} · ${t(`filters.regions.${GENERATION_REGION_KEYS[generation]}`)}`;
   };
 
   const {
@@ -24,15 +24,15 @@ function FilterPanel({ filters }) {
   } = filters;
 
   return (
-    <section className="filters" aria-label={t("browse.filters.label")}>
+    <section className="filters" aria-label={t("filters.label")}>
       <h2 className="filters-title">
-        {t("browse.filters.heading")}{" "}
-        <span className="filters-tagline">· {t("browse.filters.tagline")}</span>
+        {t("filters.heading")}{" "}
+        <span className="filters-tagline">· {t("filters.tagline")}</span>
       </h2>
 
       <div className="filters-row">
         <MultiSelect
-          label={t("browse.filters.generation")}
+          label={t("filters.generation")}
           options={GENERATIONS}
           selected={selectedGenerations}
           onChange={setSelectedGenerations}
@@ -40,7 +40,7 @@ function FilterPanel({ filters }) {
         />
 
         <MultiSelect
-          label={t("browse.filters.type")}
+          label={t("filters.type")}
           options={TYPES}
           selected={selectedTypes}
           onChange={setSelectedTypes}
@@ -48,7 +48,7 @@ function FilterPanel({ filters }) {
         />
 
         <MultiSelect
-          label={t("browse.filters.category")}
+          label={t("filters.category")}
           options={CATEGORIES}
           selected={selectedCategories}
           onChange={setSelectedCategories}
@@ -56,7 +56,7 @@ function FilterPanel({ filters }) {
         />
 
         <SingleSelect
-          label={t("browse.filters.sort")}
+          label={t("filters.sort")}
           options={SORT_OPTIONS}
           value={sort}
           onChange={setSort}
@@ -74,7 +74,7 @@ function FilterPanel({ filters }) {
           >
             <path d="M18 6 6 18M6 6l12 12" />
           </svg>
-           {t("browse.filters.reset")}
+           {t("filters.reset")}
         </button>
         )}
     </div>

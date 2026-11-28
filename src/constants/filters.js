@@ -29,10 +29,10 @@ export const TYPES = [
 ];
 
 export const SORT_OPTIONS = [
-  { value: "number-asc", labelKey: "browse.sortOptions.numberAsc" },
-  { value: "number-desc", labelKey: "browse.sortOptions.numberDesc" },
-  { value: "name-asc", labelKey: "browse.sortOptions.nameAsc" },
-  { value: "name-desc", labelKey: "browse.sortOptions.nameDesc" },
+  { value: "number-asc", labelKey: "filters.sortOptions.numberAsc" },
+  { value: "number-desc", labelKey: "filters.sortOptions.numberDesc" },
+  { value: "name-asc", labelKey: "filters.sortOptions.nameAsc" },
+  { value: "name-desc", labelKey: "filters.sortOptions.nameDesc" },
 ];
 
 export const CATEGORIES = ["Legendary", "Mythical"];

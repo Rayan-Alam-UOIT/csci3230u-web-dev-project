@@ -30,10 +30,10 @@ function MultiSelect({ label, options, selected, onChange,  getLabel = (value) =
 
   const summary =
     selected.length === 0
-      ? t("browse.filters.all")
+      ? t("multiSelect.all")
       : selected.length === 1
         ? getLabel(selected[0])
-        : t("browse.filters.selected", { count: selected.length });
+        : t("multiSelect.selected", { count: selected.length });
 
   return (
     <div

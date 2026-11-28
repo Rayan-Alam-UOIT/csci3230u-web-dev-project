@@ -34,7 +34,7 @@ function Header({ searchQuery, onSearchChange, showSearch = true }) {
                            onSubmit={(event) => event.preventDefault()}
                         >
                            <label htmlFor="site-search" className="visually-hidden">
-                              {t("search.label")}
+                              {t("header.searchLabel")}
                            </label>
 
                            <svg
@@ -54,7 +54,7 @@ function Header({ searchQuery, onSearchChange, showSearch = true }) {
                               type="search"
                               id="site-search"
                               name="q"
-                              placeholder={t("search.placeholder")}
+                              placeholder={t("header.searchPlaceholder")}
                               required
                               value={searchQuery}
                               onChange={(event) => onSearchChange(event.target.value)}

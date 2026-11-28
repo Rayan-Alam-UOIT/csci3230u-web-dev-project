@@ -7,11 +7,15 @@ import en from "./locales/en.json";
 import fr from "./locales/fr.json";
 import ja from "./locales/ja.json";
 
-function syncHtmlLang() {
+function syncDocument() {
   document.documentElement.lang = i18n.resolvedLanguage || "en";
+  document.title = i18n.t("meta.title");
+  document
+    .querySelector('meta[name="description"]')
+    ?.setAttribute("content", i18n.t("meta.description"));
 }
 
-i18n.on("languageChanged", syncHtmlLang);
+i18n.on("languageChanged", syncDocument);
 
 i18n
   .use(LanguageDetector)
@@ -32,6 +36,6 @@ i18n
     interpolation: { escapeValue: false },
   });
 
-syncHtmlLang();
+syncDocument();
 
 export default i18n;

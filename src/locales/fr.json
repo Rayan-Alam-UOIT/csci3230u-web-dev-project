@@ -1,12 +1,83 @@
 {
   "nav": {
-    "home": "Accueil",
     "pokemon": "Pokémon",
-    "browse": "Parcourir",
     "favourites": "Favoris",
-    "games": "Jeux",
-    "search": "Rechercher",
-    "language": "Langue"
+    "games": "Jeux"
+  },
+  "header": {
+    "searchLabel": "Rechercher un Pokémon",
+    "searchPlaceholder": "Rechercher un Pokémon..."
+  },
+  "languageSwitcher": {
+    "label": "Langue"
+  },
+  "filters": {
+    "label": "Filtres",
+    "heading": "Filtres",
+    "tagline": "Attrapez-les tous !",
+    "generation": "Génération",
+    "type": "Type",
+    "category": "Catégorie",
+    "sort": "Trier",
+    "reset": "Effacer les filtres",
+    "types": {
+      "normal": "Normal",
+      "fire": "Feu",
+      "water": "Eau",
+      "grass": "Plante",
+      "electric": "Électrik",
+      "ice": "Glace",
+      "fighting": "Combat",
+      "poison": "Poison",
+      "ground": "Sol",
+      "flying": "Vol",
+      "psychic": "Psy",
+      "bug": "Insecte",
+      "rock": "Roche",
+      "ghost": "Spectre",
+      "dragon": "Dragon",
+      "dark": "Ténèbres",
+      "steel": "Acier",
+      "fairy": "Fée"
+    },
+    "regions": {
+      "kanto": "Kanto",
+      "johto": "Johto",
+      "hoenn": "Hoenn",
+      "sinnoh": "Sinnoh",
+      "unova": "Unys",
+      "kalos": "Kalos",
+      "alola": "Alola",
+      "galar": "Galar",
+      "paldea": "Paldea"
+    },
+    "categories": {
+      "legendary": "Légendaire",
+      "mythical": "Fabuleux"
+    },
+    "sortOptions": {
+      "numberAsc": "Numéro (croissant)",
+      "numberDesc": "Numéro (décroissant)",
+      "nameAsc": "Nom (A–Z)",
+      "nameDesc": "Nom (Z–A)"
+    }
+  },
+  "multiSelect": {
+    "all": "Tous",
+    "selected": "{{count}} sélectionnés"
+  },
+  "singleSelect": {
+    "none": "Aucun"
+  },
+  "browse": {
+    "documentTitle": "Pokéweb - Parcourir les Pokémon",
+    "heading": "Pokémon",
+    "results_one": "{{count}} résultat",
+    "results_other": "{{count}} résultats",
+    "empty": "Aucun Pokémon ne correspond à vos filtres.",
+    "emptyLabel": "Aucun Pokémon correspondant"
+  },
+  "detail": {
   },
   "favourites": {
     "documentTitle": "Pokéweb - Favoris",
@@ -20,92 +91,14 @@
     "noMatchAria": "Aucun favori correspondant",
     "noMatch": "Aucun Pokémon ne correspond à vos filtres."
   },
-  "search": {
-    "placeholder": "Rechercher un Pokémon...",
-    "noResults": "Aucun Pokémon trouvé.",
-    "clear": "Effacer la recherche",
-    "label": "Rechercher un Pokémon"
-  },
-  "browse": {
-  "title": "Catalogue des Pokémon",
-  "heading": "Pokémon",
-  "results_one": "{{count}} résultat",
-  "results_other": "{{count}} résultats",
-  "empty": "Aucun Pokémon ne correspond à vos filtres.",
-  "emptyLabel": "Aucun Pokémon correspondant",
-  "documentTitle": "Pokéweb - Parcourir les Pokémon",
-  "loading": "Chargement des Pokémon...",
-  "error": "Une erreur est survenue lors du chargement des Pokémon.",
-  "filters": {
-    "label": "Filtres",
-    "heading": "Filtres",
-    "tagline": "Attrapez-les tous !",
-    "generation": "Génération",
-    "type": "Type",
-    "region": "Région",
-    "category": "Catégorie",
-    "sort": "Trier",
-    "all": "Tous",
-    "none": "Aucun",
-    "reset": "Effacer les filtres",
-    "selectAll": "Tout sélectionner",
-    "clearAll": "Tout effacer",
-    "types": {
-      "normal": "Normal", "fire": "Feu", "water": "Eau", "grass": "Plante",
-      "electric": "Électrik", "ice": "Glace", "fighting": "Combat", "poison": "Poison",
-      "ground": "Sol", "flying": "Vol", "psychic": "Psy", "bug": "Insecte",
-      "rock": "Roche", "ghost": "Spectre", "dragon": "Dragon", "dark": "Ténèbres",
-      "steel": "Acier", "fairy": "Fée"
-    },
-    "generations": {
-      "1": "Génération 1", "2": "Génération 2", "3": "Génération 3",
-      "4": "Génération 4", "5": "Génération 5", "6": "Génération 6",
-      "7": "Génération 7", "8": "Génération 8", "9": "Génération 9"
-    },
-    "regions": {
-      "kanto": "Kanto", "johto": "Johto", "hoenn": "Hoenn", "sinnoh": "Sinnoh",
-      "unova": "Unys", "kalos": "Kalos", "alola": "Alola", "galar": "Galar",
-      "paldea": "Paldea"
-    },
-    "categories": {
-      "legendary": "Légendaire",
-      "mythical": "Fabuleux"
-    }
-  },
-  "sortOptions": {
-    "none": "Aucun",
-    "numberAsc": "Numéro (croissant)",
-    "numberDesc": "Numéro (décroissant)",
-    "nameAsc": "Nom (A–Z)",
-    "nameDesc": "Nom (Z–A)"
-  },
-  "selected": "{{count}} sélectionnés"
-},
-  "detail": {
-    "pokedexData": "Données du Pokédex",
-    "baseStats": "Statistiques de base",
-    "moves": "Capacités",
-    "abilities": "Talents",
-    "types": "Type",
-    "height": "Taille",
-    "weight": "Poids",
-    "spritesAndCry": "Sprites et cri",
-    "playCry": "Jouer le cri",
-    "evolutions": "Évolutions",
-    "back": "Retour au catalogue"
-  },
   "games": {
     "documentTitle": "Pokéweb - Jeux",
+    "title": "Jeux",
     "subtitle": "Choisissez un jeu.",
     "play": "JOUER",
     "playArea": "Zone de jeu",
     "selectPrompt": "Sélectionnez un jeu ci-dessus pour commencer.",
-    "title": "Jeux",
-    "start": "Commencer",
     "playAgain": "Rejouer",
-    "score": "Score",
-    "correct": "Correct !",
-    "incorrect": "Pas tout à fait !",
     "submit": "Valider",
     "next": "Suivant",
     "seeResults": "Voir les résultats",

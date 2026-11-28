@@ -24,7 +24,7 @@ function LanguageSwitcher() {
          </svg>
 
          <label htmlFor="language-select" className="visually-hidden">
-            {t("nav.language")}
+            {t("languageSwitcher.label")}
          </label>
 
          <select
