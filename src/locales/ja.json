@@ -9,11 +9,11 @@
     "language": "言語"
   },
   "favourites": {
+    "documentTitle": "ポケウェブ - お気に入り",
     "title": "お気に入り",
-    "empty": "お気に入りのポケモンはまだいません。",
-    "add": "お気に入りに追加",
-    "remove": "お気に入りから削除",
-    "count_other": "お気に入り {{count}} 件"
+    "results_other": "保存したポケモン • お気に入り {{count}} 件",
+    "resultsFiltered_other": "保存したポケモン • お気に入り {{count}} 件中 {{resultCount}} 件",
+    "empty": "お気に入りはまだありません。ポケモンを保存すると、ここに表示されます。"
   },
   "search": {
     "placeholder": "ポケモンを検索...",
