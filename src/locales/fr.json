@@ -9,12 +9,13 @@
     "language": "Langue"
   },
   "favourites": {
+    "documentTitle": "Pokéweb - Favoris",
     "title": "Vos favoris",
-    "empty": "Vous n'avez encore aucun Pokémon favori.",
-    "add": "Ajouter aux favoris",
-    "remove": "Retirer des favoris",
-    "count_one": "{{count}} favori",
-    "count_other": "{{count}} favoris"
+    "results_one": "Vos Pokémon enregistrés • {{count}} favori",
+    "results_other": "Vos Pokémon enregistrés • {{count}} favoris",
+    "resultsFiltered_one": "Vos Pokémon enregistrés • {{resultCount}} sur {{count}} favori",
+    "resultsFiltered_other": "Vos Pokémon enregistrés • {{resultCount}} sur {{count}} favoris",
+    "empty": "Aucun favori pour le moment. Enregistrez des Pokémon pour les voir ici."
   },
   "search": {
     "placeholder": "Rechercher un Pokémon...",

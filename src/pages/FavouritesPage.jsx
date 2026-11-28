@@ -9,10 +9,9 @@ import { useFavouritePokemon } from "../hooks/useFavouritePokemon";
 import { usePokemonBrowser } from "../hooks/usePokemonBrowser";
 import { useCallback } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 function FavouritesPage({ searchQuery = "", onSearchChange }) {
-   useDocumentTitle("Pokéweb - Favourites");
-
    const { page: pageParam } = useParams();
    const navigate = useNavigate();
    const routePage = Math.max(1, Number(pageParam) || 1);
@@ -24,6 +23,10 @@ function FavouritesPage({ searchQuery = "", onSearchChange }) {
          ),
       [navigate],
    );
+
+   const { t } = useTranslation();
+
+   useDocumentTitle(t("favourites.documentTitle"));
 
    const { favourites, toggleFavourite, status, retry } = useFavouritePokemon();
 
@@ -51,20 +54,22 @@ function FavouritesPage({ searchQuery = "", onSearchChange }) {
 
    return (
       <div className="page container">
-         <h1 className="page-title">Favourites</h1>
+         <h1 className="page-title">{t("favourites.title")}</h1>
 
          {hasFavourites && <FilterPanel filters={filters} />}
 
          <h2 className="results-heading">
-            Your saved Pokémon <span aria-hidden="true">•</span>{" "}
             {resultCount === favourites.length
-               ? `${favourites.length} favourites`
-               : `${resultCount} of ${favourites.length} favourites`}
+            ? t("favourites.results", { count: favourites.length })
+               : t("favourites.resultsFiltered", {
+                  resultCount,
+                  count: favourites.length,
+               })}
          </h2>
 
          {!hasFavourites ? (
             <section className="empty-state-area" aria-label="Empty state area">
-               <p>No favourites yet. Save Pokémon to see them here.</p>
+               <p>{t("favourites.empty")}</p>
             </section>
          ) : !hasResults ? (
             <section
