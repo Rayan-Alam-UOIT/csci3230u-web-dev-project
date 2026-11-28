@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 
 function SingleSelect({ label, options, value, onChange, emptyLabel }) {
   const { t } = useTranslation();
-  const emptyText = emptyLabel ?? t("browse.filters.none");
+  const emptyText = emptyLabel ?? t("singleSelect.none");
 
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
