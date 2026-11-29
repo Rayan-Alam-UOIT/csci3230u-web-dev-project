@@ -162,3 +162,24 @@ export function fromGraphqlDetail(row) {
         cryUrl: CRY_URL(row.id),
     };
 }
+
+function toEvolutionDetail(detail) {
+    return {
+        trigger: detail.trigger?.name ?? null,
+        minLevel: detail.min_level ?? null,
+        item: detail.item?.name ?? null,
+        minHappiness: detail.min_happiness ?? null,
+    };
+}
+
+export function toEvolutionChain(node) {
+    const id = Number(node.species.url.match(/\/(\d+)\/?$/)?.[1]);
+
+    return {
+        id,
+        name: node.species.name,
+        artwork: ARTWORK_URL(id),
+        evolutionDetails: (node.evolution_details ?? []).map(toEvolutionDetail),
+        evolvesTo: (node.evolves_to ?? []).map(toEvolutionChain),
+    };
+}

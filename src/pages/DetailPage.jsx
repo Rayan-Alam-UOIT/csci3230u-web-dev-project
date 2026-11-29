@@ -30,7 +30,7 @@ function DetailPage() {
    const { play: playCry, isPlaying, fillRef } = useCry(pokemon?.cryUrl);
 
    const origin = location.state?.from ?? "/";
-   const originLabel = origin === "/favourites" ? "Favourites" : "Pokémon";
+   const originLabel = origin.startsWith("/favourites") ? "Favourites" : "Pokémon";
 
    const {
       moveTypes,
