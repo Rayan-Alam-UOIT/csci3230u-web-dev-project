@@ -1,6 +1,7 @@
 // AI-assisted - see AI-USAGE.md #<3, 27>
 
 import { useMemo, useState } from "react";
+import { Trans, useTranslation } from "react-i18next";
 import DataStatus from "../components/DataStatus";
 import { CLUES_ROUND_COUNT, MIN_POKEMON_FOR_SILHOUETTE, SILHOUETTE_ROUND_COUNT } from "../constants/gameConstants";
 import { usePokemon } from "../context/PokemonContext";
@@ -8,8 +9,8 @@ import { useCluesGame, createCluesRounds } from "../hooks/useCluesGame";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useGuessAutocomplete } from "../hooks/useGuessAutocomplete";
 import { useWhosThatPokemon, createSilhouetteRounds } from "../hooks/useWhosThatPokemon";
+import { getLocalised } from "../utils/localisation";
 import { capitalize, chooseRandomPokemon } from "../utils/pokemonUtils";
-import { Trans, useTranslation } from "react-i18next";
 
 function GamePage() {
    const { t, i18n } = useTranslation();
@@ -50,7 +51,7 @@ function GamePage() {
    const { currentRound: round, selected, revealed, isCorrect } = silhouetteGame;
 
    const displayName = (option) =>
-      round?.localizedNames?.[option]?.[i18n.resolvedLanguage] ?? option;
+      getLocalised(round?.namesByOption?.[option], i18n.resolvedLanguage) ?? option;
 
    const pointsAvailable = cluesGame.clueCount - cluesGame.guesses.length;
    const guesses = cluesGame.guesses;

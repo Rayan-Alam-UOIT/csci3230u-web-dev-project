@@ -5,3 +5,4 @@ export const LANGUAGES = [
    { code: "fr", label: "Français" },
    { code: "ja", label: "日本語" },
 ];
+export const LANG_ALIASES = { ja: ["ja", "ja-Hrkt"] };
