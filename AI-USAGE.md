@@ -718,8 +718,7 @@ So could I just easily add it right now for the Who's That Pokémon game?
 
 ## Log
 
-### #28 - Replace FontAwesome with SVG
-
+### #28 - Shared Localized-Data Hooks
 - **Date:** 2026-11-29
 - **Member:** Mason Shipton
 - **Tool / model:** free-tier Claude (Claude Sonnet 5.5)
@@ -735,3 +734,23 @@ I also want a similar function useLocalizedName(resource) that returns the resou
 ```
 
 - **What it produced & what I changed:** It produced four new files. The first was `localization.js` which has the `getLocalised(namesArray, lang)` function as well as an additional function it created `prettifySlug` which handles Pokemon like Mr. Mime, whose name the API returns as 'mr-mime'. The second was `useLocalizedName.js` which has the `useLocalizedName(resource)` function. The third was `useResourceNames.js`, a file that I did not request but which it made anyway to handle fetching translated names for types, abilities, and moves since `dataUrl.js` currently only fetches the translated Pokemon names. The final was `useLocalizedPokemon.js` which has the `useLocalizedPokemon(id)` function. I renamed the files, functions, and imports to change the 'z' to an 's' for Canadian English spelling. The constant `LANG_ALIASES` which was originally put in `localisation.js` I moved to the `language.js` constants file. I changed the `dataUrl.js` constants file to have a constant for the list of languages we are retrieving names for, changed the graphQL `LIST_QUERY` to reference that languages list and added fetching the translated names of Pokemon to the graphQL `DETAIL_QUERY` as well. I removed the `buildLocalizedNames` function in the `pokemonMapper.js` and updated all references to it in other files like `usePokemonData.js` or `useWhosThatPokemon` since it was no longer needed and instead changed those files to use our new hooks. 
+
+---
+
+## Log
+
+### #29 - useResourceLabel
+
+- **Date:** 2026-11-29
+- **Member:** Mason Shipton
+- **Tool / model:** free-tier Claude (Claude Sonnet 5.5)
+- **Files:** `useResourceNames.js`
+- **Prompt (verbatim):**
+
+```
+Hello
+
+Currently my useResourceNames function simply returns a table of data. I need another function that calls useResourceNames and returns the labels that I can use.
+```
+
+- **What it produced & what I changed:** It created a hook, `useResourceLabel`, that uses `useResourceNames`. The hook returns a function that converts a slug into its translated name for the current language. I called it in `useCluesGame` (for "type"), passed the resulting `typeLabel` function into `generateClues` so the type clue values are translated, and replaced the hardcoded "None" with a `games.clues.none` translation key.

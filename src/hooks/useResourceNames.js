@@ -1,7 +1,9 @@
-// AI-assisted - see AI-USAGE.md #28
+// AI-assisted - see AI-USAGE.md #<28, 29>
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { graphqlRequest } from "../utils/graphqlClient";
+import { getLocalised, prettifySlug } from "../utils/localisation"
 
 const cache = new Map();
 
@@ -35,4 +37,15 @@ export function useResourceNames(resource) {
         return () => { cancelled = true; };
     }, [resource]);
     return table;
+}
+
+export function useResourceLabel(resource) {
+    const { i18n } = useTranslation();
+    const lang = i18n.resolvedLanguage;
+    const table = useResourceNames(resource);
+
+    return useCallback(
+        (slug) => getLocalised(table?.get(slug), lang) ?? prettifySlug(slug),
+        [table, lang],
+    );
 }
