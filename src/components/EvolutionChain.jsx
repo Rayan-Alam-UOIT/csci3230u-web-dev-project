@@ -7,18 +7,14 @@ import { useMediaQuery } from "../hooks/useMediaQuery";
 
 function getEvolutionMethod(details) {
   const detail = details?.[0];
-
   if (!detail) return null;
 
-  if (detail.min_level) return `Level ${detail.min_level}`;
+  if (detail.minLevel) return `Level ${detail.minLevel}`;
+  if (detail.item) return `Use ${titleCase(detail.item)}`;
+  if (detail.minHappiness) return "High Friendship";
+  if (detail.trigger === "trade") return "Trade";
 
-  if (detail.item) return `Use ${titleCase(detail.item.name)}`;
-
-  if (detail.min_happiness) return "High Friendship";
-
-  if (detail.trigger?.name === "trade") return "Trade";
-
-  return titleCase(detail.trigger?.name ?? "Special Condition");
+  return titleCase(detail.trigger ?? "Special Condition");
 }
 
 function EvolutionCard({ evolution, isCurrent }) {
@@ -29,11 +25,7 @@ function EvolutionCard({ evolution, isCurrent }) {
       aria-label={`View ${titleCase(evolution.name)} details`}
       aria-current={isCurrent ? "page" : undefined}
     >
-      <img
-        src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${evolution.id}.png`}
-        alt=""
-        loading="lazy"
-      />
+      <img src={evolution.artwork} alt="" loading="lazy" />
       <strong>{titleCase(evolution.name)}</strong>
       <small>#{String(evolution.id).padStart(3, "0")}</small>
     </Link>
