@@ -111,6 +111,14 @@
       "answerChoices": "回答の選択肢",
       "correct": "正解！{{name}}だ！",
       "incorrect": "残念！正解は{{name}}。"
+    },
+    "clues": {
+      "generationClue": "世代",
+      "type1Clue": "タイプ1",
+      "type2Clue": "タイプ2",
+      "none": "なし",
+      "heightClue": "身長",
+      "weightClue": "重さ"
     }
   }
 }

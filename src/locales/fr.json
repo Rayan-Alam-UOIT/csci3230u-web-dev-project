@@ -114,6 +114,14 @@
       "answerChoices": "Choix de réponses",
       "correct": "Correct ! C'est {{name}} !",
       "incorrect": "Pas tout à fait. C'est {{name}}."
+    },
+    "clues": {
+      "generationClue": "Génération",
+      "type1Clue": "Type 1",
+      "type2Clue": "Type 2",
+      "none": "Aucun",
+      "heightClue": "Taille",
+      "weightClue": "Poids"
     }
   }
 }

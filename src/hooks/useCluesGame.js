@@ -1,30 +1,38 @@
 // AI-assisted - see AI-USAGE.md #<3>
 
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { GENERATION_NUMBERS, CLUES_BEST_SCORE_KEY } from "../constants/gameConstants";
+import { useResourceLabel } from "../hooks/useResourceNames";
 import { normalize, capitalize } from "../utils/pokemonUtils";
 
-function generateClues(pokemon) {
+function generateClues(pokemon, t, typeLabel) {
+   const type1 = pokemon.type1.toLowerCase();
+   const type2 = pokemon.type2?.toLowerCase();
+
    return [
-      { label: "Generation", value: String(pokemon.gen) },
+      { label: t("games.clues.generationClue"), value: String(pokemon.gen) },
       {
-         label: "Type 1",
-         value: pokemon.type1,
-         typeClass: `type type-${pokemon.type1.toLowerCase()}`,
+         label: t("games.clues.type1Clue"),
+         value: typeLabel(type1),
+         typeClass: `type type-${type1}`,
       },
       {
-         label: "Type 2",
-         value: pokemon.type2 ?? "None",
-         typeClass: pokemon.type2
-            ? `type type-${pokemon.type2.toLowerCase()}`
+         label: t("games.clues.type2Clue"),
+         value: type2 ? typeLabel(type2) : t("games.clues.none"),
+         typeClass: type2
+            ? `type type-${type2}`
             : "",
       },
-      { label: "Height", value: `${pokemon.height.toFixed(1)}m` },
-      { label: "Weight", value: `${pokemon.weight.toFixed(1)} kg` },
+      { label: t("games.clues.heightClue"), value: `${pokemon.height.toFixed(1)}m` },
+      { label: t("games.clues.weightClue"), value: `${pokemon.weight.toFixed(1)} kg` },
    ];
 }
 
 export function useCluesGame() {
+   const { t } = useTranslation();
+   const typeLabel = useResourceLabel("type");
+
    const [clueRounds, setClueRounds] = useState([]);
    const [started, setStarted] = useState(false);
    const [finished, setFinished] = useState(false);
@@ -39,7 +47,7 @@ export function useCluesGame() {
    const [clueRoundComplete, setClueRoundComplete] = useState(false);
 
    const currentPokemon = clueRounds[clueRoundIndex];
-   const clues = currentPokemon ? generateClues(currentPokemon) : [];
+   const clues = currentPokemon ? generateClues(currentPokemon, t, typeLabel) : [];
 
    function start(newRounds) {
       if (newRounds.length === 0) return;
@@ -107,7 +115,7 @@ export function useCluesGame() {
       bestScore,
       maxScore:
          clueRounds.length *
-         (clueRounds.length > 0 ? generateClues(clueRounds[0]).length : 0),
+         (clueRounds.length > 0 ? generateClues(clueRounds[0], t, typeLabel).length : 0),
       guesses,
       visibleClues: clues.slice(0, revealedCount),
       clueRoundComplete,

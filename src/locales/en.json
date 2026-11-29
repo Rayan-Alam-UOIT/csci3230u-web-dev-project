@@ -114,6 +114,14 @@
       "answerChoices": "Answer choices",
       "correct": "Correct! It's {{name}}!",
       "incorrect": "Not quite. It's {{name}}."
+    },
+    "clues": {
+      "generationClue": "Generation",
+      "type1Clue": "Type 1",
+      "type2Clue": "Type 2",
+      "none": "None",
+      "heightClue": "Height",
+      "weightClue": "Weight"
     }
   }
 }
