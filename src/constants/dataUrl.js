@@ -7,6 +7,7 @@ export const GRAPHQL_URL = "https://graphql.pokeapi.co/v1beta2";
 export const ARTWORK_URL = (id) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
 
 export const REST_BATCH_SIZE = 20;
+export const NAME_LANGUAGES = ["en", "fr", "ja", "ja-Hrkt"];
 export const LIST_QUERY = `
    query PokemonList($limit: Int!) {
       pokemon(where: { id: { _lte: $limit } }, order_by: { id: asc }) {
@@ -20,7 +21,7 @@ export const LIST_QUERY = `
             is_mythical
             generation { name }
             pokemonspeciesnames(
-               where: { language: { name: { _in: ["en", "fr", "ja", "ja-Hrkt"] } } }
+               where: { language: { name: { _in: ${JSON.stringify(NAME_LANGUAGES)} } } }
             ) {
                name
                language { name }
@@ -51,6 +52,12 @@ export const DETAIL_QUERY = `
             is_legendary
             is_mythical
             generation { name }
+            pokemonspeciesnames(
+               where: { language: { name: { _in: ${JSON.stringify(NAME_LANGUAGES)} } } }
+            ) {
+               name
+               language { name }
+            }
             pokemonegggroups { egggroup { name } }
             pokemonspeciesflavortexts(
                where: { language: { name: { _eq: "en" } } }

@@ -3,13 +3,13 @@
 import { useCallback, useEffect, useState } from "react";
 import { POKEAPI_BASE_URL, POKEMON_LIMIT, ARTWORK_URL, REST_BATCH_SIZE, LIST_QUERY } from "../constants/dataUrl";
 import { graphqlRequest } from "../utils/graphqlClient";
-import { toPokemon, buildLocalizedNames } from "../utils/pokemonMapper";
+import { toPokemon } from "../utils/pokemonMapper";
 
 function fromGraphql(row) {
    return {
       id: row.id,
       name: row.name,
-      names: buildLocalizedNames(row.pokemonspecy.pokemonspeciesnames),
+      names: row.pokemonspecy.pokemonspeciesnames ?? [],
       generation: row.pokemonspecy.generation.name,
       types: row.pokemontypes.map((t) => t.type.name),
       is_legendary: row.pokemonspecy.is_legendary,

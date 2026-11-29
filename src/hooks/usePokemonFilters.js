@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { GENERATION_INFO } from "../constants/filters";
+import { getLocalised } from "../utils/localisation";
 import { matchesSearch as matchesQuery } from "../utils/searchUtils";
 
 export function usePokemonFilters(pokemon, searchQuery = "", onSearchChange) {
@@ -31,6 +32,8 @@ export function usePokemonFilters(pokemon, searchQuery = "", onSearchChange) {
 
   const visiblePokemon = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
+
+    const label = (p) => getLocalised(p.names, lang) ?? p.name;
 
     return pokemon
       .filter((item) => {
@@ -61,10 +64,10 @@ export function usePokemonFilters(pokemon, searchQuery = "", onSearchChange) {
       })
       .sort((a, b) => {
         switch (sort) {
-          case "number-asc":  return a.id - b.id;
+          case "number-asc": return a.id - b.id;
           case "number-desc": return b.id - a.id;
-          case "name-asc":    return a.name.localeCompare(b.name);
-          case "name-desc":   return b.name.localeCompare(a.name);
+          case "name-asc": return label(a).localeCompare(label(b), lang);
+          case "name-desc": return label(b).localeCompare(label(a), lang);
           default:            return 0;
         }
       });

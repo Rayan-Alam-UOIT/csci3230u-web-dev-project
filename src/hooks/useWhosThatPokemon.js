@@ -94,12 +94,12 @@ export function createSilhouetteRounds(pokemonList, count) {
       const choices = shuffle([pokemon, ...distractors]);
 
       return {
-            name: capitalize(pokemon.name),
-            image: pokemon.artwork.default,
-            options: choices.map((p) => capitalize(p.name)),
-            localizedNames: Object.fromEntries(
-               choices.map((p) => [capitalize(p.name), p.names ?? {}]),
-            ),
+         name: capitalize(pokemon.name),
+         image: pokemon.artwork.default,
+         options: choices.map((p) => capitalize(p.name)),
+         namesByOption: Object.fromEntries(
+            choices.map((p) => [capitalize(p.name), p.names ?? []]),
+         ),
       };
    });
 }

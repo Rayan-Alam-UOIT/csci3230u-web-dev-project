@@ -713,3 +713,25 @@ So could I just easily add it right now for the Who's That Pokémon game?
 ```
 
 - **What it produced & what I changed:** It gave me step-by-step instructions instead of code. These covered new locale keys under `games` (`submit`, `next`, `seeResults`, `gameOver`, `bestScore`, `play`, `playArea`, `selectPrompt`, `subtitle`, `documentTitle`) and a nested `games.silhouette` object (`name`, `description`, `cardAlt`, `progress`, `prompt`, `hiddenAlt`, `answerChoices`, `correct`, `incorrect`), with French and Japanese translations and `{{placeholders}}` for the round, score and Pokémon name. It explained replacing each hardcoded string in `GamePage.jsx` with `t()`. For the game-over text, it said to use the `<Trans>` component so the score can stay inside `<strong>`. It pointed out that `games.playAgain` already existed. Since `pokemonData` already has `names.en/fr/ja` from the localized search work, it suggested adding a `localizedNames` map to each round in `createSilhouetteRounds` and a `displayName` helper in `GamePage.jsx`. The helper is used only for the visible option labels, the revealed alt text and the feedback, so options and scoring still compare English names. I made all the edits myself. I also translated the Clues card's PLAY button because it uses the shared `games.play` key, and left the rest of the Clues UI untranslated. I tested all three languages, switched language mid-round, and checked that a correct answer still scores in French and Japanese.
+
+---
+
+## Log
+
+### #28 - Replace FontAwesome with SVG
+
+- **Date:** 2026-11-29
+- **Member:** Mason Shipton
+- **Tool / model:** free-tier Claude (Claude Sonnet 5.5)
+- **Files:** `dataUrl.js`, `pokemonMapper.js`
+- **Prompt (verbatim):**
+
+```
+Hello
+
+Currently my app retrieves Pokemon's names from the API in three languages (English, French, Japanese) and then a map of translated names is created in buildLocalizedNames. This works but I want to instead have a getLocalized(namesArray, lang) function that returns the name (name of the Pokemon, name of the type, name of the move, etc.) in the requested language with an English fallback. 
+
+I also want a similar function useLocalizedName(resource) that returns the resource (species, types, abilities and moves) in the current i18n language and a function useLocalizedPokemon(id) that return the entirety of the translated Pokemon (name, type, abilities, moves).
+```
+
+- **What it produced & what I changed:** It produced four new files. The first was `localization.js` which has the `getLocalised(namesArray, lang)` function as well as an additional function it created `prettifySlug` which handles Pokemon like Mr. Mime, whose name the API returns as 'mr-mime'. The second was `useLocalizedName.js` which has the `useLocalizedName(resource)` function. The third was `useResourceNames.js`, a file that I did not request but which it made anyway to handle fetching translated names for types, abilities, and moves since `dataUrl.js` currently only fetches the translated Pokemon names. The final was `useLocalizedPokemon.js` which has the `useLocalizedPokemon(id)` function. I renamed the files, functions, and imports to change the 'z' to an 's' for Canadian English spelling. The constant `LANG_ALIASES` which was originally put in `localisation.js` I moved to the `language.js` constants file. I changed the `dataUrl.js` constants file to have a constant for the list of languages we are retrieving names for, changed the graphQL `LIST_QUERY` to reference that languages list and added fetching the translated names of Pokemon to the graphQL `DETAIL_QUERY` as well. I removed the `buildLocalizedNames` function in the `pokemonMapper.js` and updated all references to it in other files like `usePokemonData.js` or `useWhosThatPokemon` since it was no longer needed and instead changed those files to use our new hooks. 
