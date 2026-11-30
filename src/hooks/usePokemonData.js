@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { POKEAPI_BASE_URL, POKEMON_LIMIT, ARTWORK_URL, REST_BATCH_SIZE, LIST_QUERY } from "../constants/dataUrl";
+import { fetchJson } from "../utils/fetchJson"
 import { graphqlRequest } from "../utils/graphqlClient";
 import { toPokemon } from "../utils/pokemonMapper";
 
@@ -33,14 +34,6 @@ function toListItem(full) {
       weightKg: full.weightKg,
       artwork: { default: full.artwork.default },
    };
-}
-
-async function fetchJson(url, signal) {
-   const response = await fetch(url, { signal });
-   if (!response.ok) {
-      throw new Error(`Failed to load ${url}: ${response.status}`);
-   }
-   return response.json();
 }
 
 async function loadViaGraphql(signal) {
