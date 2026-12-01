@@ -69,6 +69,17 @@
    "singleSelect": {
       "none": "なし"
    },
+   "pagination": {
+      "navigation": "ページ移動",
+      "previous": "前のページ",
+      "next": "次のページ",
+      "page": "{{page}} ページ目",
+      "pageInfo": "{{totalPages}} ページ中 {{page}} ページ目",
+      "goTo": "ページへ移動",
+      "pageNumber": "ページ番号",
+      "go": "移動",
+      "pageRangeError": "1 から {{totalPages}} までのページ番号を入力してください。"
+   },
    "browse": {
       "documentTitle": "ポケウェブ - ポケモンを探す",
       "heading": "ポケモン",

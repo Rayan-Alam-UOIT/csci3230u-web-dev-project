@@ -69,6 +69,17 @@
    "singleSelect": {
       "none": "None"
    },
+   "pagination": {
+      "navigation": "Pagination",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {{page}}",
+      "pageInfo": "Page {{page}} of {{totalPages}}",
+      "goTo": "Go to",
+      "pageNumber": "Page number",
+      "go": "Go",
+      "pageRangeError": "Enter a page between 1 and {{totalPages}}."
+   },
    "browse": {
       "documentTitle": "Pokéweb - Browse Pokémon",
       "heading": "Pokémon",

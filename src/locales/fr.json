@@ -69,6 +69,17 @@
    "singleSelect": {
       "none": "Aucun"
    },
+   "pagination": {
+      "navigation": "Pagination",
+      "previous": "Page précédente",
+      "next": "Page suivante",
+      "page": "Page {{page}}",
+      "pageInfo": "Page {{page}} sur {{totalPages}}",
+      "goTo": "Aller à",
+      "pageNumber": "Numéro de page",
+      "go": "Aller",
+      "pageRangeError": "Saisissez un numéro de page entre 1 et {{totalPages}}."
+   },
    "browse": {
       "documentTitle": "Pokéweb - Parcourir les Pokémon",
       "heading": "Pokémon",
