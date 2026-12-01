@@ -1,10 +1,12 @@
+// AI-assisted - see AI-USAGE.md #30
+
 export const BASE_STAT_ROWS = [
-   { label: "HP:", stat: "hp" },
-   { label: "Attack:", stat: "attack" },
-   { label: "Defense:", stat: "defense" },
-   { label: "Sp. Atk:", stat: "special-attack" },
-   { label: "Sp. Def:", stat: "special-defense" },
-   { label: "Speed:", stat: "speed" },
+   { stat: "hp" },
+   { stat: "attack" },
+   { stat: "defense" },
+   { stat: "special-attack" },
+   { stat: "special-defense" },
+   { stat: "speed" },
 ];
 
 export const SPRITE_KEYS = [
@@ -17,18 +19,18 @@ export const SPRITE_KEYS = [
 ];
 
 export const SPRITE_GROUPS = [
-   { key: "default", label: "Default Sprites" },
-   { key: "redBlue", label: "Red & Blue" },
-   { key: "crystalAnimated", label: "Crystal" },
-   { key: "blackWhiteAnimated", label: "Black & White Animated" },
-   { key: "showdown", label: "Pokémon Showdown" },
+   { key: "default" },
+   { key: "redBlue" },
+   { key: "crystalAnimated" },
+   { key: "blackWhiteAnimated" },
+   { key: "showdown" },
 ];
 
 export const SPRITE_VARIANTS = [
-   { key: "front_default", label: "Front" },
-   { key: "front_shiny", label: "Front Shiny" },
-   { key: "back_default", label: "Back" },
-   { key: "back_shiny", label: "Back Shiny" },
-   { key: "front_gray", label: "Front Gray" },
-   { key: "back_gray", label: "Back Gray" },
+   { key: "front_default" },
+   { key: "front_shiny" },
+   { key: "back_default" },
+   { key: "back_shiny" },
+   { key: "front_gray" },
+   { key: "back_gray" },
 ];

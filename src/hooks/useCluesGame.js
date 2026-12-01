@@ -1,4 +1,4 @@
-// AI-assisted - see AI-USAGE.md #<3>
+// AI-assisted - see AI-USAGE.md #<3, 31>
 
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -14,7 +14,7 @@ function generateClues(pokemon, t, typeLabel) {
    const type2 = pokemon.type2?.toLowerCase();
 
    return [
-      { label: t("games.clues.generationClue"), value: String(pokemon.gen) },
+      { label: t("filters.generation"), value: String(pokemon.gen) },
       {
          label: t("games.clues.type1Clue"),
          value: typeLabel(type1),
@@ -22,15 +22,15 @@ function generateClues(pokemon, t, typeLabel) {
       },
       {
          label: t("games.clues.type2Clue"),
-         value: type2 ? typeLabel(type2) : t("games.clues.none"),
+         value: type2 ? typeLabel(type2) : t("singleSelect.none"),
          typeClass: type2 ? `type type-${type2}` : "",
       },
       {
-         label: t("games.clues.heightClue"),
+         label: t("detail.height"),
          value: `${pokemon.height.toFixed(1)}m`,
       },
       {
-         label: t("games.clues.weightClue"),
+         label: t("detail.weight"),
          value: `${pokemon.weight.toFixed(1)} kg`,
       },
    ];

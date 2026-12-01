@@ -1,4 +1,4 @@
-// AI-assisted - see AI-USAGE.md #10
+// AI-assisted - see AI-USAGE.md #<10, 31>
 
 import DataStatus from "../components/DataStatus";
 import FilterPanel from "../components/FilterPanel";
@@ -79,7 +79,7 @@ function FavouritesPage({ searchQuery = "", onSearchChange }) {
                className="empty-state-area"
                aria-label={t("favourites.noMatchAria")}
             >
-               <p>{t("favourites.noMatch")}</p>
+               <p>{t("browse.empty")}</p>
             </section>
          ) : (
             <>

@@ -1,20 +1,23 @@
-// AI-assisted - see AI-USAGE.md #<28, 29>
+// AI-assisted - see AI-USAGE.md #<28, 29, 30>
 
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { POKEAPI_BASE_URL, REST_BATCH_SIZE } from "../constants/dataUrl";
+import { NAME_LANGUAGES, POKEAPI_BASE_URL, REST_BATCH_SIZE } from "../constants/dataUrl";
 import { fetchJson } from "../utils/fetchJson"
 import { graphqlRequest } from "../utils/graphqlClient";
 import { getLocalised, prettifySlug } from "../utils/localisation"
 
 const cache = new Map();
+const GRAPHQL_RESOURCES = { "egg-group": "egggroup" };
 
 async function loadViaGraphql(resource) {
+    const graphqlResource = GRAPHQL_RESOURCES[resource] ?? resource;
+    const namesField = `${graphqlResource}names`;
     const query = `
         query {
-            ${resource} {
+            ${graphqlResource} {
                 name
-                ${resource}names(where: { language: { name: { _in: ["en","fr","ja","ja-Hrkt"] } } }) {
+                ${namesField}(where: { language: { name: { _in: ${JSON.stringify(NAME_LANGUAGES)} } } }) {
                     name
                     language { name }
                 }
@@ -23,7 +26,7 @@ async function loadViaGraphql(resource) {
     const data = await graphqlRequest(query, {});
 
     return new Map(
-        data[resource].map((r) => [r.name, r[`${resource}names`]])
+        data[graphqlResource].map((r) => [r.name, r[namesField]])
     );
 }
 
@@ -41,10 +44,8 @@ async function loadViaRest(resource) {
                 batch.map(async ({ name, url }) => {
                     const data = await fetchJson(url);
 
-                    const names = (data.names ?? []).filter(
-                        (entry) => ["en", "fr", "ja", "ja-Hrkt"].includes(
-                            entry.language.name
-                        )
+                    const names = (data.names ?? []).filter((entry) =>
+                        NAME_LANGUAGES.includes(entry.language.name.toLowerCase())
                     );
                     return [name, names];
                 })

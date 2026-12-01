@@ -1,4 +1,4 @@
-// AI-assisted - see AI-USAGE.md #<21, 25>
+// AI-assisted - see AI-USAGE.md #<21, 25, 31>
 
 import MultiSelect from "./selectForms/MultiSelect";
 import SingleSelect from "./selectForms/SingleSelect";
@@ -24,7 +24,7 @@ function FilterPanel({ filters }) {
   } = filters;
 
   return (
-    <section className="filters" aria-label={t("filters.label")}>
+    <section className="filters" aria-label={t("filters.heading")}>
       <h2 className="filters-title">
         {t("filters.heading")}{" "}
         <span className="filters-tagline">· {t("filters.tagline")}</span>
