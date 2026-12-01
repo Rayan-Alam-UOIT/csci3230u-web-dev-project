@@ -2,8 +2,15 @@
 
 import { Link, useLocation } from "react-router-dom";
 import { useLocalisedName } from "../hooks/useLocalisedName";
+import { prettifySlug } from "../utils/localisation";
 
-function PokemonCard({ pokemon, onToggleFavourite, navigationIds, index=0 }) {
+function PokemonCard({
+   pokemon,
+   onToggleFavourite,
+   navigationIds,
+   index = 0,
+   typeLabel = prettifySlug,
+}) {
    const location = useLocation();
 
    const formattedName =
@@ -85,7 +92,7 @@ function PokemonCard({ pokemon, onToggleFavourite, navigationIds, index=0 }) {
                   {types.map((type) => (
                      <span key={type} className={`type type-${type}`}>
                         {" "}
-                        {type.toUpperCase()}{" "}
+                        {typeLabel(type).toUpperCase()}{" "}
                      </span>
                   ))}
                </div>
