@@ -32,8 +32,17 @@ function GamePage() {
       [pokemonData],
    );
    const allNames = useMemo(
-      () => pokemonData.map((pokemon) => capitalize(pokemon.name)),
-      [pokemonData],
+      () =>
+         pokemonData.map((pokemon) => {
+            const fallback = capitalize(pokemon.name);
+            return {
+               value: fallback,
+               label:
+                  getLocalised(pokemon.names, i18n.resolvedLanguage) ??
+                  fallback,
+            };
+         }),
+      [pokemonData, i18n.resolvedLanguage],
    );
 
    const cluesGame = useCluesGame();
@@ -434,9 +443,9 @@ function GamePage() {
                                  className="clues__suggestions"
                                  role="listbox"
                               >
-                                 {autocomplete.suggestions.map((name, i) => (
+                                 {autocomplete.suggestions.map((pokemon, i) => (
                                     <li
-                                       key={name}
+                                       key={pokemon.value}
                                        id={`clues-option-${i}`}
                                        role="option"
                                        aria-selected={
@@ -450,10 +459,12 @@ function GamePage() {
                                        }
                                        onMouseDown={(e) => {
                                           e.preventDefault();
-                                          autocomplete.chooseSuggestion(name);
+                                          autocomplete.chooseSuggestion(
+                                             pokemon,
+                                          );
                                        }}
                                     >
-                                       {name}
+                                       {pokemon.label}
                                     </li>
                                  ))}
                               </ul>

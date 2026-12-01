@@ -4,7 +4,12 @@ import { useMemo, useState } from "react";
 import { MAX_SUGGESTIONS } from "../constants/gameConstants";
 import { normalize } from "../utils/pokemonUtils";
 
-export function useGuessAutocomplete({ allNames, guesses, disabled, onSubmit }) {
+export function useGuessAutocomplete({
+   allNames,
+   guesses,
+   disabled,
+   onSubmit,
+}) {
    const [guess, setGuess] = useState("");
    const [activeIndex, setActiveIndex] = useState(-1);
    const [showSuggestions, setShowSuggestions] = useState(false);
@@ -13,18 +18,28 @@ export function useGuessAutocomplete({ allNames, guesses, disabled, onSubmit }) 
       const query = normalize(guess);
       if (!query) return [];
       const guessed = new Set(guesses.map((g) => normalize(g.text)));
-      const available = allNames.filter((n) => !guessed.has(normalize(n)));
-      const starts = available.filter((n) => normalize(n).startsWith(query));
+      const available = allNames.filter(
+         (pokemon) => !guessed.has(normalize(pokemon.value)),
+      );
+      const starts = available.filter((pokemon) =>
+         normalize(pokemon.label).startsWith(query),
+      );
       const contains = available.filter(
-         (n) => !normalize(n).startsWith(query) && normalize(n).includes(query),
+         (pokemon) =>
+            !normalize(pokemon.label).startsWith(query) &&
+            normalize(pokemon.label).includes(query),
       );
       return [...starts, ...contains].slice(0, MAX_SUGGESTIONS);
    }, [guess, guesses, allNames]);
 
-   const matchedName = allNames.find((n) => normalize(n) === normalize(guess));
-   const alreadyGuessed = guesses.some(
-      (g) => normalize(g.text) === normalize(guess),
+   const matchedName = allNames.find(
+      (pokemon) =>
+         normalize(pokemon.label) === normalize(guess) ||
+         normalize(pokemon.value) === normalize(guess),
    );
+   const alreadyGuessed = matchedName
+      ? guesses.some((g) => normalize(g.text) === normalize(matchedName.value))
+      : false;
    const canGuess =
       !alreadyGuessed &&
       (allNames.length === 0 ? guess.trim() !== "" : Boolean(matchedName));
@@ -46,8 +61,8 @@ export function useGuessAutocomplete({ allNames, guesses, disabled, onSubmit }) 
       setShowSuggestions(false);
    }
 
-   function chooseSuggestion(name) {
-      setGuess(name);
+   function chooseSuggestion(pokemon) {
+      setGuess(pokemon.label);
       setActiveIndex(-1);
       setShowSuggestions(false);
    }
@@ -75,7 +90,7 @@ export function useGuessAutocomplete({ allNames, guesses, disabled, onSubmit }) 
       }
 
       if (!canGuess || disabled) return;
-      const text = matchedName ?? guess.trim();
+      const text = matchedName?.value ?? guess.trim();
 
       onSubmit(text);
       reset();
