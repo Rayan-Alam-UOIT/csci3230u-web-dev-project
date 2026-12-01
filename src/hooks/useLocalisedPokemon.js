@@ -1,5 +1,11 @@
 // AI-assisted - see AI-USAGE.md #28
 
+import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
+import { usePokemonDetail } from "./usePokemonDetail";
+import { useResourceNames } from "./useResourceNames";
+import { getLocalised, prettifySlug } from "../utils/pokemonUtils";
+
 export function useLocalisedPokemon(id) {
     const { i18n } = useTranslation();
     const lang = i18n.resolvedLanguage;
