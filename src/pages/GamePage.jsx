@@ -3,12 +3,19 @@
 import { useMemo, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import DataStatus from "../components/DataStatus";
-import { CLUES_ROUND_COUNT, MIN_POKEMON_FOR_SILHOUETTE, SILHOUETTE_ROUND_COUNT } from "../constants/gameConstants";
+import {
+   CLUES_ROUND_COUNT,
+   MIN_POKEMON_FOR_SILHOUETTE,
+   SILHOUETTE_ROUND_COUNT,
+} from "../constants/gameConstants";
 import { usePokemon } from "../context/PokemonContext";
 import { useCluesGame, createCluesRounds } from "../hooks/useCluesGame";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useGuessAutocomplete } from "../hooks/useGuessAutocomplete";
-import { useWhosThatPokemon, createSilhouetteRounds } from "../hooks/useWhosThatPokemon";
+import {
+   useWhosThatPokemon,
+   createSilhouetteRounds,
+} from "../hooks/useWhosThatPokemon";
 import { getLocalised } from "../utils/localisation";
 import { capitalize, chooseRandomPokemon } from "../utils/pokemonUtils";
 
@@ -25,8 +32,17 @@ function GamePage() {
       [pokemonData],
    );
    const allNames = useMemo(
-      () => pokemonData.map((pokemon) => capitalize(pokemon.name)),
-      [pokemonData],
+      () =>
+         pokemonData.map((pokemon) => {
+            const fallback = capitalize(pokemon.name);
+            return {
+               value: fallback,
+               label:
+                  getLocalised(pokemon.names, i18n.resolvedLanguage) ??
+                  fallback,
+            };
+         }),
+      [pokemonData, i18n.resolvedLanguage],
    );
 
    const cluesGame = useCluesGame();
@@ -42,16 +58,22 @@ function GamePage() {
       activeGame === "clues"
          ? cluesGame
          : activeGame === "silhouette"
-            ? silhouetteGame
-            : null;
+           ? silhouetteGame
+           : null;
 
    const isFinished = activeState?.finished ?? false;
    const maxScore = activeState?.maxScore ?? 0;
 
-   const { currentRound: round, selected, revealed, isCorrect } = silhouetteGame;
+   const {
+      currentRound: round,
+      selected,
+      revealed,
+      isCorrect,
+   } = silhouetteGame;
 
    const displayName = (option) =>
-      getLocalised(round?.namesByOption?.[option], i18n.resolvedLanguage) ?? option;
+      getLocalised(round?.namesByOption?.[option], i18n.resolvedLanguage) ??
+      option;
 
    const pointsAvailable = cluesGame.clueCount - cluesGame.guesses.length;
    const guesses = cluesGame.guesses;
@@ -59,7 +81,7 @@ function GamePage() {
    if (status !== "ok") {
       return (
          <div className="page container">
-         <DataStatus status={status} onRetry={retry} />
+            <DataStatus status={status} onRetry={retry} />
          </div>
       );
    }
@@ -78,7 +100,9 @@ function GamePage() {
          if (pokemonData.length < MIN_POKEMON_FOR_SILHOUETTE) return;
 
          setActiveGame("silhouette");
-         silhouetteGame.start(createSilhouetteRounds(pokemonData, SILHOUETTE_ROUND_COUNT));
+         silhouetteGame.start(
+            createSilhouetteRounds(pokemonData, SILHOUETTE_ROUND_COUNT),
+         );
          return;
       }
    }
@@ -86,7 +110,7 @@ function GamePage() {
    return (
       <div className="page container">
          <h1 className="page-title">{t("games.title")}</h1>
-         <p className="page-subtitle">	{t("games.subtitle")}</p>
+         <p className="page-subtitle"> {t("games.subtitle")}</p>
 
          <ul className="games-grid">
             <li className="game-card">
@@ -122,21 +146,18 @@ function GamePage() {
                <div className="game-card__image">
                   <img
                      src="/images/pokemon-game-2.png"
-                     alt="Pokémon Trivia banner with a grid of Pokémon character icons"
+                     alt={t("games.clues.cardAlt")}
                   />
                </div>
-               <h2 className="game-card__name">Pokémon Clues</h2>
-               <p className="game-card__desc">
-                  Guess the Pokémon using clues about its type, stats, and
-                  abilities.
-               </p>
+               <h2 className="game-card__name">{t("games.clues.name")}</h2>
+               <p className="game-card__desc">{t("games.clues.description")}</p>
                <button
                   className="play-btn"
                   type="button"
                   data-game="clues"
                   onClick={() => startGame("clues")}
                >
-                  <span>PLAY</span>
+                  <span>{t("games.play")}</span>
                   <span className="play-btn__icon" aria-hidden="true">
                      <svg
                         viewBox="0 0 16 16"
@@ -168,7 +189,10 @@ function GamePage() {
                      />
                   </p>
                   <p className="game-play-area__prompt">
-                     {t("games.bestScore", { score: activeState.bestScore, max: maxScore })}
+                     {t("games.bestScore", {
+                        score: activeState.bestScore,
+                        max: maxScore,
+                     })}
                   </p>
                   <button
                      className="submit-btn"
@@ -211,7 +235,9 @@ function GamePage() {
                   </div>
 
                   <fieldset className="silhouette__options" disabled={revealed}>
-                     <legend className="visually-hidden">{t("games.silhouette.answerChoices")}</legend>
+                     <legend className="visually-hidden">
+                        {t("games.silhouette.answerChoices")}
+                     </legend>
                      {round.options.map((option) => {
                         let state = "";
                         if (revealed && option === round.name)
@@ -253,9 +279,14 @@ function GamePage() {
                         }
                         role="status"
                      >
-                        {t(isCorrect ? "games.silhouette.correct" : "games.silhouette.incorrect", {
-                           name: displayName(round.name),
-                        })}
+                        {t(
+                           isCorrect
+                              ? "games.silhouette.correct"
+                              : "games.silhouette.incorrect",
+                           {
+                              name: displayName(round.name),
+                           },
+                        )}
                      </p>
                   )}
 
@@ -274,7 +305,8 @@ function GamePage() {
                         type="button"
                         onClick={silhouetteGame.nextRound}
                      >
-                        {silhouetteGame.roundIndex === silhouetteGame.roundCount - 1
+                        {silhouetteGame.roundIndex ===
+                        silhouetteGame.roundCount - 1
                            ? t("games.seeResults")
                            : t("games.next")}
                      </button>
@@ -285,16 +317,20 @@ function GamePage() {
             {activeGame === "clues" && !isFinished && (
                <div>
                   <p className="clues__progress">
-                     Round {cluesGame.clueRoundIndex + 1} of{" "}
-                     {cluesGame.clueRoundCount} · Score: {cluesGame.score}
+                     {t("games.clues.progress", {
+                        current: cluesGame.clueRoundIndex + 1,
+                        total: cluesGame.clueRoundCount,
+                        score: cluesGame.score,
+                     })}
                      {!cluesGame.clueRoundComplete &&
-                        ` · Worth ${pointsAvailable} point${
-                           pointsAvailable === 1 ? "" : "s"
-                        }`}
+                        t("games.clues.pointWorth", {
+                           available: pointsAvailable,
+                           suffix: pointsAvailable === 1 ? "" : "s",
+                        })}
                   </p>
 
                   <p className="game-play-area__prompt">
-                     Which Pokémon is it? Each wrong guess unlocks another clue.
+                     {t("games.clues.prompt")}
                   </p>
 
                   <dl className="clues__list">
@@ -307,14 +343,19 @@ function GamePage() {
                                  (clue.typeClass ? ` ${clue.typeClass}` : "")
                               }
                            >
-                              {clue.typeClass ? clue.value.toUpperCase() : clue.value}
+                              {clue.typeClass
+                                 ? clue.value.toUpperCase()
+                                 : clue.value}
                            </dd>
                         </div>
                      ))}
                   </dl>
 
                   {guesses.length > 0 && (
-                     <ul className="clues__guesses" aria-label="Your guesses">
+                     <ul
+                        className="clues__guesses"
+                        aria-label={t("games.clues.guessAria")}
+                     >
                         {guesses.map((g, i) => (
                            <li
                               key={i}
@@ -342,10 +383,21 @@ function GamePage() {
                         role="status"
                      >
                         {cluesGame.isCorrect
-                           ? `Correct! It's ${cluesGame.currentPokemon.name}! You earned ${cluesGame.pointsEarnedThisRound} point${
-                                cluesGame.pointsEarnedThisRound === 1 ? "" : "s"
-                             }.`
-                           : `Out of clues. It was ${cluesGame.currentPokemon.name}.`}
+                           ? t("games.clues.correct", {
+                                name: cluesGame.currentPokemon.name,
+                                points: cluesGame.pointsEarnedThisRound,
+                                suffix:
+                                   cluesGame.pointsEarnedThisRound === 1
+                                      ? ""
+                                      : "s",
+                             })
+                           : t("games.clues.incorrect", {
+                                name:
+                                   getLocalised(
+                                      cluesGame.currentPokemon.names,
+                                      i18n.resolvedLanguage,
+                                   ) ?? cluesGame.currentPokemon.name,
+                             })}
                      </p>
                   )}
 
@@ -358,7 +410,7 @@ function GamePage() {
                            className="visually-hidden"
                            htmlFor="clues-guess"
                         >
-                           Your guess
+                           {t("games.clues.guessAria")}
                         </label>
                         <div className="clues__combobox">
                            <input
@@ -381,7 +433,7 @@ function GamePage() {
                               }
                               onKeyDown={autocomplete.handleKeyDown}
                               onBlur={autocomplete.hideSuggestions}
-                              placeholder="Start typing a Pokémon name"
+                              placeholder={t("games.clues.searchPlaceholder")}
                               autoComplete="off"
                               autoFocus
                            />
@@ -391,12 +443,14 @@ function GamePage() {
                                  className="clues__suggestions"
                                  role="listbox"
                               >
-                                 {autocomplete.suggestions.map((name, i) => (
+                                 {autocomplete.suggestions.map((pokemon, i) => (
                                     <li
-                                       key={name}
+                                       key={pokemon.value}
                                        id={`clues-option-${i}`}
                                        role="option"
-                                       aria-selected={i === autocomplete.activeIndex}
+                                       aria-selected={
+                                          i === autocomplete.activeIndex
+                                       }
                                        className={
                                           "clues__suggestion" +
                                           (i === autocomplete.activeIndex
@@ -405,10 +459,12 @@ function GamePage() {
                                        }
                                        onMouseDown={(e) => {
                                           e.preventDefault();
-                                          autocomplete.chooseSuggestion(name);
+                                          autocomplete.chooseSuggestion(
+                                             pokemon,
+                                          );
                                        }}
                                     >
-                                       {name}
+                                       {pokemon.label}
                                     </li>
                                  ))}
                               </ul>
@@ -419,7 +475,7 @@ function GamePage() {
                            type="submit"
                            disabled={!autocomplete.canGuess}
                         >
-                           Guess
+                           {t("games.clues.submit")}
                         </button>
                      </form>
                   ) : (
@@ -430,8 +486,8 @@ function GamePage() {
                      >
                         {cluesGame.clueRoundIndex ===
                         cluesGame.clueRoundCount - 1
-                           ? "See results"
-                           : "Next"}
+                           ? t("games.seeResults")
+                           : t("games.next")}
                      </button>
                   )}
                </div>

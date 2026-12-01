@@ -1,127 +1,151 @@
 {
-  "nav": {
-    "pokemon": "Pokémon",
-    "favourites": "Favoris",
-    "games": "Jeux"
-  },
-  "header": {
-    "searchLabel": "Rechercher un Pokémon",
-    "searchPlaceholder": "Rechercher un Pokémon..."
-  },
-  "languageSwitcher": {
-    "label": "Langue"
-  },
-  "filters": {
-    "label": "Filtres",
-    "heading": "Filtres",
-    "tagline": "Attrapez-les tous !",
-    "generation": "Génération",
-    "type": "Type",
-    "category": "Catégorie",
-    "sort": "Trier",
-    "reset": "Effacer les filtres",
-    "types": {
-      "normal": "Normal",
-      "fire": "Feu",
-      "water": "Eau",
-      "grass": "Plante",
-      "electric": "Électrik",
-      "ice": "Glace",
-      "fighting": "Combat",
-      "poison": "Poison",
-      "ground": "Sol",
-      "flying": "Vol",
-      "psychic": "Psy",
-      "bug": "Insecte",
-      "rock": "Roche",
-      "ghost": "Spectre",
-      "dragon": "Dragon",
-      "dark": "Ténèbres",
-      "steel": "Acier",
-      "fairy": "Fée"
-    },
-    "regions": {
-      "kanto": "Kanto",
-      "johto": "Johto",
-      "hoenn": "Hoenn",
-      "sinnoh": "Sinnoh",
-      "unova": "Unys",
-      "kalos": "Kalos",
-      "alola": "Alola",
-      "galar": "Galar",
-      "paldea": "Paldea"
-    },
-    "categories": {
-      "legendary": "Légendaire",
-      "mythical": "Fabuleux"
-    },
-    "sortOptions": {
-      "numberAsc": "Numéro (croissant)",
-      "numberDesc": "Numéro (décroissant)",
-      "nameAsc": "Nom (A–Z)",
-      "nameDesc": "Nom (Z–A)"
-    }
-  },
-  "multiSelect": {
-    "all": "Tous",
-    "selected": "{{count}} sélectionnés"
-  },
-  "singleSelect": {
-    "none": "Aucun"
-  },
-  "browse": {
-    "documentTitle": "Pokéweb - Parcourir les Pokémon",
-    "heading": "Pokémon",
-    "results_one": "{{count}} résultat",
-    "results_other": "{{count}} résultats",
-    "empty": "Aucun Pokémon ne correspond à vos filtres.",
-    "emptyLabel": "Aucun Pokémon correspondant"
-  },
-  "detail": {
-  },
-  "favourites": {
-    "documentTitle": "Pokéweb - Favoris",
-    "title": "Vos favoris",
-    "results_one": "Vos Pokémon enregistrés • {{count}} favori",
-    "results_other": "Vos Pokémon enregistrés • {{count}} favoris",
-    "resultsFiltered_one": "Vos Pokémon enregistrés • {{resultCount}} sur {{count}} favori",
-    "resultsFiltered_other": "Vos Pokémon enregistrés • {{resultCount}} sur {{count}} favoris",
-    "emptyAria": "Zone d'état vide",
-    "empty": "Aucun favori pour le moment. Enregistrez des Pokémon pour les voir ici.",
-    "noMatchAria": "Aucun favori correspondant",
-    "noMatch": "Aucun Pokémon ne correspond à vos filtres."
-  },
-  "games": {
-    "documentTitle": "Pokéweb - Jeux",
-    "title": "Jeux",
-    "subtitle": "Choisissez un jeu.",
-    "play": "JOUER",
-    "playArea": "Zone de jeu",
-    "selectPrompt": "Sélectionnez un jeu ci-dessus pour commencer.",
-    "playAgain": "Rejouer",
-    "submit": "Valider",
-    "next": "Suivant",
-    "seeResults": "Voir les résultats",
-    "gameOver": "Partie terminée ! Votre score : <strong>{{score}} / {{max}}</strong>.",
-    "bestScore": "Meilleur score : {{score}} / {{max}}",
-    "silhouette": {
-      "name": "Quel est ce Pokémon ?",
-      "description": "Identifiez le Pokémon à partir de sa silhouette ou de son image.",
-      "cardAlt": "Une silhouette de Pokémon à côté d'un point d'interrogation, dans le style de la séquence télévisée « Quel est ce Pokémon ? »",
-      "progress": "Manche {{current}} sur {{total}} · Score : {{score}}",
-      "prompt": "Quel est ce Pokémon ?",
-      "hiddenAlt": "Silhouette d'un Pokémon caché",
-      "answerChoices": "Choix de réponses",
-      "correct": "Correct ! C'est {{name}} !",
-      "incorrect": "Pas tout à fait. C'est {{name}}."
-    },
-    "clues": {
-      "generationClue": "Génération",
-      "type1Clue": "Type 1",
-      "type2Clue": "Type 2",
-      "none": "Aucun",
-      "heightClue": "Taille",
-      "weightClue": "Poids"
-    }
-  }
+   "nav": {
+      "pokemon": "Pokémon",
+      "favourites": "Favoris",
+      "games": "Jeux"
+   },
+   "header": {
+      "searchLabel": "Rechercher un Pokémon",
+      "searchPlaceholder": "Rechercher un Pokémon..."
+   },
+   "languageSwitcher": {
+      "label": "Langue"
+   },
+   "footer": {
+      "copyright": "Copyright @ 2026 Team Rocket. Tous droits réservés."
+   },
+   "filters": {
+      "label": "Filtres",
+      "heading": "Filtres",
+      "tagline": "Attrapez-les tous !",
+      "generation": "Génération",
+      "type": "Type",
+      "category": "Catégorie",
+      "sort": "Trier",
+      "reset": "Effacer les filtres",
+      "types": {
+         "normal": "Normal",
+         "fire": "Feu",
+         "water": "Eau",
+         "grass": "Plante",
+         "electric": "Électrik",
+         "ice": "Glace",
+         "fighting": "Combat",
+         "poison": "Poison",
+         "ground": "Sol",
+         "flying": "Vol",
+         "psychic": "Psy",
+         "bug": "Insecte",
+         "rock": "Roche",
+         "ghost": "Spectre",
+         "dragon": "Dragon",
+         "dark": "Ténèbres",
+         "steel": "Acier",
+         "fairy": "Fée"
+      },
+      "regions": {
+         "kanto": "Kanto",
+         "johto": "Johto",
+         "hoenn": "Hoenn",
+         "sinnoh": "Sinnoh",
+         "unova": "Unys",
+         "kalos": "Kalos",
+         "alola": "Alola",
+         "galar": "Galar",
+         "paldea": "Paldea"
+      },
+      "categories": {
+         "legendary": "Légendaire",
+         "mythical": "Fabuleux"
+      },
+      "sortOptions": {
+         "numberAsc": "Numéro (croissant)",
+         "numberDesc": "Numéro (décroissant)",
+         "nameAsc": "Nom (A–Z)",
+         "nameDesc": "Nom (Z–A)"
+      }
+   },
+   "multiSelect": {
+      "all": "Tous",
+      "selected": "{{count}} sélectionnés"
+   },
+   "singleSelect": {
+      "none": "Aucun"
+   },
+   "pagination": {
+      "navigation": "Pagination",
+      "previous": "Page précédente",
+      "next": "Page suivante",
+      "page": "Page {{page}}",
+      "pageInfo": "Page {{page}} sur {{totalPages}}",
+      "goTo": "Aller à",
+      "pageNumber": "Numéro de page",
+      "go": "Aller",
+      "pageRangeError": "Saisissez un numéro de page entre 1 et {{totalPages}}."
+   },
+   "browse": {
+      "documentTitle": "Pokéweb - Parcourir les Pokémon",
+      "heading": "Pokémon",
+      "results_one": "{{count}} résultat",
+      "results_other": "{{count}} résultats",
+      "empty": "Aucun Pokémon ne correspond à vos filtres.",
+      "emptyLabel": "Aucun Pokémon correspondant"
+   },
+   "detail": {},
+   "favourites": {
+      "documentTitle": "Pokéweb - Favoris",
+      "title": "Vos favoris",
+      "results_one": "Vos Pokémon enregistrés • {{count}} favori",
+      "results_other": "Vos Pokémon enregistrés • {{count}} favoris",
+      "resultsFiltered_one": "Vos Pokémon enregistrés • {{resultCount}} sur {{count}} favori",
+      "resultsFiltered_other": "Vos Pokémon enregistrés • {{resultCount}} sur {{count}} favoris",
+      "emptyAria": "Zone d'état vide",
+      "empty": "Aucun favori pour le moment. Enregistrez des Pokémon pour les voir ici.",
+      "noMatchAria": "Aucun favori correspondant",
+      "noMatch": "Aucun Pokémon ne correspond à vos filtres."
+   },
+   "games": {
+      "documentTitle": "Pokéweb - Jeux",
+      "title": "Jeux",
+      "subtitle": "Choisissez un jeu.",
+      "play": "JOUER",
+      "playArea": "Zone de jeu",
+      "selectPrompt": "Sélectionnez un jeu ci-dessus pour commencer.",
+      "playAgain": "Rejouer",
+      "submit": "Valider",
+      "next": "Suivant",
+      "seeResults": "Voir les résultats",
+      "gameOver": "Partie terminée ! Votre score : <strong>{{score}} / {{max}}</strong>.",
+      "bestScore": "Meilleur score : {{score}} / {{max}}",
+      "silhouette": {
+         "name": "Quel est ce Pokémon ?",
+         "description": "Identifiez le Pokémon à partir de sa silhouette ou de son image.",
+         "cardAlt": "Une silhouette de Pokémon à côté d'un point d'interrogation, dans le style de la séquence télévisée « Quel est ce Pokémon ? »",
+         "progress": "Manche {{current}} sur {{total}} · Score : {{score}}",
+         "prompt": "Quel est ce Pokémon ?",
+         "hiddenAlt": "Silhouette d'un Pokémon caché",
+         "answerChoices": "Choix de réponses",
+         "correct": "Correct ! C'est {{name}} !",
+         "incorrect": "Pas tout à fait. C'est {{name}}."
+      },
+      "clues": {
+         "name": "Indices Pokémon",
+         "description": "Devine le Pokémon à l'aide d'indices sur son type, ses statistiques et ses capacités.",
+         "cardAlt": "Bannière « Pokémon Trivia » présentant une grille d'icônes de personnages Pokémon",
+         "progress": "Manche {{current}} sur {{total}} · Score: {{score}}",
+         "pointWorth": " · Vaut {{available}} point{{suffix}}",
+         "prompt": "De quel Pokémon s’agit-il ? Chaque mauvaise réponse débloque un indice supplémentaire.",
+         "generationClue": "Génération",
+         "type1Clue": "Type 1",
+         "type2Clue": "Type 2",
+         "none": "Aucun",
+         "heightClue": "Taille",
+         "weightClue": "Poids",
+         "guessAria": "Vos prédictions",
+         "correct": "Correct! C'est {{name}}! Vous avez gagné {{points}} point{{suffix}}.",
+         "incorrect": "Plus d'indices. C'était {{name}}.",
+         "searchPlaceholder": "Commencez à saisir le nom d'un Pokémon",
+         "submit": "Deviner"
+      }
+   }
 }

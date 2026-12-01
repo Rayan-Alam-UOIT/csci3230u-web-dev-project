@@ -1,127 +1,151 @@
 {
-  "nav": {
-    "pokemon": "Pokémon",
-    "favourites": "Favourites",
-    "games": "Games"
-  },
-  "header": {
-    "searchLabel": "Search Pokémon",
-    "searchPlaceholder": "Search Pokémon..."
-  },
-  "languageSwitcher": {
-    "label": "Language"
-  },
-  "filters": {
-    "label": "Filters",
-    "heading": "Filters",
-    "tagline": "Gotta filter 'em all!",
-    "generation": "Generation",
-    "type": "Type",
-    "category": "Category",
-    "sort": "Sort",
-    "reset": "Clear filters",
-    "types": {
-      "normal": "Normal",
-      "fire": "Fire",
-      "water": "Water",
-      "grass": "Grass",
-      "electric": "Electric",
-      "ice": "Ice",
-      "fighting": "Fighting",
-      "poison": "Poison",
-      "ground": "Ground",
-      "flying": "Flying",
-      "psychic": "Psychic",
-      "bug": "Bug",
-      "rock": "Rock",
-      "ghost": "Ghost",
-      "dragon": "Dragon",
-      "dark": "Dark",
-      "steel": "Steel",
-      "fairy": "Fairy"
-    },
-    "regions": {
-      "kanto": "Kanto",
-      "johto": "Johto",
-      "hoenn": "Hoenn",
-      "sinnoh": "Sinnoh",
-      "unova": "Unova",
-      "kalos": "Kalos",
-      "alola": "Alola",
-      "galar": "Galar",
-      "paldea": "Paldea"
-    },
-    "categories": {
-      "legendary": "Legendary",
-      "mythical": "Mythical"
-    },
-    "sortOptions": {
-      "numberAsc": "Number (low to high)",
-      "numberDesc": "Number (high to low)",
-      "nameAsc": "Name (A–Z)",
-      "nameDesc": "Name (Z–A)"
-    }
-  },
-  "multiSelect": {
-    "all": "All",
-    "selected": "{{count}} selected"
-  },
-  "singleSelect": {
-    "none": "None"
-  },
-  "browse": {
-    "documentTitle": "Pokéweb - Browse Pokémon",
-    "heading": "Pokémon",
-    "results_one": "{{count}} result",
-    "results_other": "{{count}} results",
-    "empty": "No Pokémon match your filters.",
-    "emptyLabel": "No matching Pokémon"
-  },
-  "detail": {
-  },
-  "favourites": {
-    "documentTitle": "Pokéweb - Favourites",
-    "title": "Your Favourites",
-    "results_one": "Your saved Pokémon • {{count}} favourite",
-    "results_other": "Your saved Pokémon • {{count}} favourites",
-    "resultsFiltered_one": "Your saved Pokémon • {{resultCount}} of {{count}} favourite",
-    "resultsFiltered_other": "Your saved Pokémon • {{resultCount}} of {{count}} favourites",
-    "emptyAria": "Empty state area",
-    "empty": "No favourites yet. Save Pokémon to see them here.",
-    "noMatchAria": "No matching favourites",
-    "noMatch": "No Pokémon match your filters."
-  },
-  "games": {
-    "documentTitle": "Pokéweb - Games",
-    "title": "Games",
-    "subtitle": "Choose a game to play.",
-    "play": "PLAY",
-    "playArea": "Game play area",
-    "selectPrompt": "Select a game above to start playing.",
-    "playAgain": "Play again",
-    "submit": "Submit",
-    "next": "Next",
-    "seeResults": "See results",
-    "gameOver": "Game over! You scored <strong>{{score}} / {{max}}</strong>.",
-    "bestScore": "Best score: {{score}} / {{max}}",
-    "silhouette": {
-      "name": "Who's That Pokémon?",
-      "description": "Identify the Pokémon shown from its silhouette or image.",
-      "cardAlt": "A Pokémon silhouette next to a question mark, in the style of the \"Who's That Pokémon?\" TV segment",
-      "progress": "Round {{current}} of {{total}} · Score: {{score}}",
-      "prompt": "Who's that Pokémon?",
-      "hiddenAlt": "Silhouette of a hidden Pokémon",
-      "answerChoices": "Answer choices",
-      "correct": "Correct! It's {{name}}!",
-      "incorrect": "Not quite. It's {{name}}."
-    },
-    "clues": {
-      "generationClue": "Generation",
-      "type1Clue": "Type 1",
-      "type2Clue": "Type 2",
-      "none": "None",
-      "heightClue": "Height",
-      "weightClue": "Weight"
-    }
-  }
+   "nav": {
+      "pokemon": "Pokémon",
+      "favourites": "Favourites",
+      "games": "Games"
+   },
+   "header": {
+      "searchLabel": "Search Pokémon",
+      "searchPlaceholder": "Search Pokémon..."
+   },
+   "languageSwitcher": {
+      "label": "Language"
+   },
+   "footer": {
+      "copyright": "Copyright @ 2026 Team Rocket. All rights reserved."
+   },
+   "filters": {
+      "label": "Filters",
+      "heading": "Filters",
+      "tagline": "Gotta filter 'em all!",
+      "generation": "Generation",
+      "type": "Type",
+      "category": "Category",
+      "sort": "Sort",
+      "reset": "Clear filters",
+      "types": {
+         "normal": "Normal",
+         "fire": "Fire",
+         "water": "Water",
+         "grass": "Grass",
+         "electric": "Electric",
+         "ice": "Ice",
+         "fighting": "Fighting",
+         "poison": "Poison",
+         "ground": "Ground",
+         "flying": "Flying",
+         "psychic": "Psychic",
+         "bug": "Bug",
+         "rock": "Rock",
+         "ghost": "Ghost",
+         "dragon": "Dragon",
+         "dark": "Dark",
+         "steel": "Steel",
+         "fairy": "Fairy"
+      },
+      "regions": {
+         "kanto": "Kanto",
+         "johto": "Johto",
+         "hoenn": "Hoenn",
+         "sinnoh": "Sinnoh",
+         "unova": "Unova",
+         "kalos": "Kalos",
+         "alola": "Alola",
+         "galar": "Galar",
+         "paldea": "Paldea"
+      },
+      "categories": {
+         "legendary": "Legendary",
+         "mythical": "Mythical"
+      },
+      "sortOptions": {
+         "numberAsc": "Number (low to high)",
+         "numberDesc": "Number (high to low)",
+         "nameAsc": "Name (A–Z)",
+         "nameDesc": "Name (Z–A)"
+      }
+   },
+   "multiSelect": {
+      "all": "All",
+      "selected": "{{count}} selected"
+   },
+   "singleSelect": {
+      "none": "None"
+   },
+   "pagination": {
+      "navigation": "Pagination",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {{page}}",
+      "pageInfo": "Page {{page}} of {{totalPages}}",
+      "goTo": "Go to",
+      "pageNumber": "Page number",
+      "go": "Go",
+      "pageRangeError": "Enter a page between 1 and {{totalPages}}."
+   },
+   "browse": {
+      "documentTitle": "Pokéweb - Browse Pokémon",
+      "heading": "Pokémon",
+      "results_one": "{{count}} result",
+      "results_other": "{{count}} results",
+      "empty": "No Pokémon match your filters.",
+      "emptyLabel": "No matching Pokémon"
+   },
+   "detail": {},
+   "favourites": {
+      "documentTitle": "Pokéweb - Favourites",
+      "title": "Your Favourites",
+      "results_one": "Your saved Pokémon • {{count}} favourite",
+      "results_other": "Your saved Pokémon • {{count}} favourites",
+      "resultsFiltered_one": "Your saved Pokémon • {{resultCount}} of {{count}} favourite",
+      "resultsFiltered_other": "Your saved Pokémon • {{resultCount}} of {{count}} favourites",
+      "emptyAria": "Empty state area",
+      "empty": "No favourites yet. Save Pokémon to see them here.",
+      "noMatchAria": "No matching favourites",
+      "noMatch": "No Pokémon match your filters."
+   },
+   "games": {
+      "documentTitle": "Pokéweb - Games",
+      "title": "Games",
+      "subtitle": "Choose a game to play.",
+      "play": "PLAY",
+      "playArea": "Game play area",
+      "selectPrompt": "Select a game above to start playing.",
+      "playAgain": "Play again",
+      "submit": "Submit",
+      "next": "Next",
+      "seeResults": "See results",
+      "gameOver": "Game over! You scored <strong>{{score}} / {{max}}</strong>.",
+      "bestScore": "Best score: {{score}} / {{max}}",
+      "silhouette": {
+         "name": "Who's That Pokémon?",
+         "description": "Identify the Pokémon shown from its silhouette or image.",
+         "cardAlt": "A Pokémon silhouette next to a question mark, in the style of the \"Who's That Pokémon?\" TV segment",
+         "progress": "Round {{current}} of {{total}} · Score: {{score}}",
+         "prompt": "Who's that Pokémon?",
+         "hiddenAlt": "Silhouette of a hidden Pokémon",
+         "answerChoices": "Answer choices",
+         "correct": "Correct! It's {{name}}!",
+         "incorrect": "Not quite. It's {{name}}."
+      },
+      "clues": {
+         "name": "Pokémon Clues",
+         "description": "Guess the Pokémon using clues about its type, stats, and abilities.",
+         "cardAlt": "Pokémon Trivia banner with a grid of Pokémon character icons",
+         "progress": "Round {{current}} of {{total}} · Score: {{score}}",
+         "pointWorth": " · Worth {{available}} point{{suffix}}",
+         "prompt": "Which Pokémon is it? Each wrong guess unlocks another clue.",
+         "generationClue": "Generation",
+         "type1Clue": "Type 1",
+         "type2Clue": "Type 2",
+         "none": "None",
+         "heightClue": "Height",
+         "weightClue": "Weight",
+         "guessAria": "Your guesses",
+         "correct": "Correct! It's {{name}}! You earned {{points}} point{{suffix}}.",
+         "incorrect": "Out of clues. It was {{name}}.",
+         "searchPlaceholder": "Start typing a Pokémon name",
+         "submit": "Guess"
+      }
+   }
 }

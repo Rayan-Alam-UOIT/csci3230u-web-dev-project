@@ -1,6 +1,9 @@
 import PokemonCard from "./PokemonCard";
+import { useResourceLabel } from "../hooks/useResourceNames";
 
 function PokemonGrid({ pokemon, onToggleFavourite, navigationIds }) {
+   const typeLabel = useResourceLabel("type");
+
    return (
       <ul className="card-grid">
          {/* AI-assisted - see AI-USAGE.md #20 */}
@@ -12,6 +15,7 @@ function PokemonGrid({ pokemon, onToggleFavourite, navigationIds }) {
                // AI-assisted - see AI-USAGE.md #10
                onToggleFavourite={onToggleFavourite}
                navigationIds={navigationIds}
+               typeLabel={typeLabel}
             />
          ))}
       </ul>

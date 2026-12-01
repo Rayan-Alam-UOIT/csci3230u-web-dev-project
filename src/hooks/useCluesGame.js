@@ -2,7 +2,10 @@
 
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { GENERATION_NUMBERS, CLUES_BEST_SCORE_KEY } from "../constants/gameConstants";
+import {
+   GENERATION_NUMBERS,
+   CLUES_BEST_SCORE_KEY,
+} from "../constants/gameConstants";
 import { useResourceLabel } from "../hooks/useResourceNames";
 import { normalize, capitalize } from "../utils/pokemonUtils";
 
@@ -20,12 +23,16 @@ function generateClues(pokemon, t, typeLabel) {
       {
          label: t("games.clues.type2Clue"),
          value: type2 ? typeLabel(type2) : t("games.clues.none"),
-         typeClass: type2
-            ? `type type-${type2}`
-            : "",
+         typeClass: type2 ? `type type-${type2}` : "",
       },
-      { label: t("games.clues.heightClue"), value: `${pokemon.height.toFixed(1)}m` },
-      { label: t("games.clues.weightClue"), value: `${pokemon.weight.toFixed(1)} kg` },
+      {
+         label: t("games.clues.heightClue"),
+         value: `${pokemon.height.toFixed(1)}m`,
+      },
+      {
+         label: t("games.clues.weightClue"),
+         value: `${pokemon.weight.toFixed(1)} kg`,
+      },
    ];
 }
 
@@ -47,7 +54,9 @@ export function useCluesGame() {
    const [clueRoundComplete, setClueRoundComplete] = useState(false);
 
    const currentPokemon = clueRounds[clueRoundIndex];
-   const clues = currentPokemon ? generateClues(currentPokemon, t, typeLabel) : [];
+   const clues = currentPokemon
+      ? generateClues(currentPokemon, t, typeLabel)
+      : [];
 
    function start(newRounds) {
       if (newRounds.length === 0) return;
@@ -115,7 +124,9 @@ export function useCluesGame() {
       bestScore,
       maxScore:
          clueRounds.length *
-         (clueRounds.length > 0 ? generateClues(clueRounds[0], t, typeLabel).length : 0),
+         (clueRounds.length > 0
+            ? generateClues(clueRounds[0], t, typeLabel).length
+            : 0),
       guesses,
       visibleClues: clues.slice(0, revealedCount),
       clueRoundComplete,
@@ -133,15 +144,16 @@ export function useCluesGame() {
 export function createCluesRounds(pokemonList) {
    return pokemonList.map((pokemon) => {
       const generationKey =
-            pokemon.generation?.replace("generation-", "") ?? "";
+         pokemon.generation?.replace("generation-", "") ?? "";
 
       return {
-            name: capitalize(pokemon.name),
-            gen: GENERATION_NUMBERS[generationKey] ?? generationKey,
-            type1: pokemon.types[0] ?? "Unknown",
-            type2: pokemon.types[1] ?? null,
-            height: pokemon.heightM,
-            weight: pokemon.weightKg,
+         name: capitalize(pokemon.name),
+         names: pokemon.names,
+         gen: GENERATION_NUMBERS[generationKey] ?? generationKey,
+         type1: pokemon.types[0] ?? "Unknown",
+         type2: pokemon.types[1] ?? null,
+         height: pokemon.heightM,
+         weight: pokemon.weightKg,
       };
    });
 }

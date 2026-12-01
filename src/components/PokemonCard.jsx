@@ -1,12 +1,21 @@
 // AI-assisted - see AI-USAGE.md #<10, 21>
 
 import { Link, useLocation } from "react-router-dom";
+import { useLocalisedName } from "../hooks/useLocalisedName";
+import { prettifySlug } from "../utils/localisation";
 
-function PokemonCard({ pokemon, onToggleFavourite, navigationIds, index=0 }) {
+function PokemonCard({
+   pokemon,
+   onToggleFavourite,
+   navigationIds,
+   index = 0,
+   typeLabel = prettifySlug,
+}) {
    const location = useLocation();
 
    const formattedName =
       pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1);
+   const displayName = useLocalisedName(pokemon) || formattedName;
 
    const { types, is_legendary, is_mythical } = pokemon;
 
@@ -21,7 +30,7 @@ function PokemonCard({ pokemon, onToggleFavourite, navigationIds, index=0 }) {
                {/* AI-assisted - see AI-USAGE.md #20 */}
                <img
                   src={pokemon.artwork.default}
-                  alt={formattedName}
+                  alt={displayName}
                   width={475}
                   height={475}
                   loading={index === 0 ? "eager" : "lazy"}
@@ -42,14 +51,14 @@ function PokemonCard({ pokemon, onToggleFavourite, navigationIds, index=0 }) {
                      <span className="dex-number">
                         #{String(pokemon.id).padStart(3, "0")}
                      </span>{" "}
-                     {formattedName}
+                     {displayName}
                   </h2>
                </Link>
 
                <label className="fav">
                   <input
                      type="checkbox"
-                     aria-label={`Favourite ${formattedName}`}
+                     aria-label={`Favourite ${displayName}`}
                      checked={pokemon.is_favourite}
                      onChange={() => onToggleFavourite?.(pokemon.id)}
                   />
@@ -83,7 +92,7 @@ function PokemonCard({ pokemon, onToggleFavourite, navigationIds, index=0 }) {
                   {types.map((type) => (
                      <span key={type} className={`type type-${type}`}>
                         {" "}
-                        {type.toUpperCase()}{" "}
+                        {typeLabel(type).toUpperCase()}{" "}
                      </span>
                   ))}
                </div>

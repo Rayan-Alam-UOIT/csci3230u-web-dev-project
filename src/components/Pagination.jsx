@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { EDGE_COUNT, SIBLING_COUNT } from "../constants/pagination";
 
 function range(start, end) {
@@ -34,6 +35,7 @@ function getPageItems(page, totalPages) {
 }
 
 function Pagination({ page, totalPages, onPageChange }) {
+  const { t } = useTranslation();
   const [pageInput, setPageInput] = useState(String(page));
   const [error, setError] = useState("");
 
@@ -56,7 +58,7 @@ function Pagination({ page, totalPages, onPageChange }) {
       target < 1 ||
       target > totalPages
     ) {
-      setError(`Enter a page between 1 and ${totalPages}.`);
+      setError(t("pagination.pageRangeError", { totalPages }));
       return;
     }
 
@@ -67,11 +69,11 @@ function Pagination({ page, totalPages, onPageChange }) {
   const items = getPageItems(page, totalPages);
 
   return (
-    <nav className="pagination" aria-label="Pagination">
+    <nav className="pagination" aria-label={t("pagination.navigation")}>
       <div className="pagination-pages">
         <button
           type="button"
-          aria-label="Previous page"
+          aria-label={t("pagination.previous")}
           disabled={page === 1}
           onClick={() => go(page - 1)}
         >
@@ -91,7 +93,7 @@ function Pagination({ page, totalPages, onPageChange }) {
             <button
               type="button"
               key={item}
-              aria-label={`Page ${item}`}
+              aria-label={t("pagination.page", { page: item })}
               aria-current={item === page ? "page" : undefined}
               onClick={() => go(item)}
             >
@@ -102,7 +104,7 @@ function Pagination({ page, totalPages, onPageChange }) {
 
         <button
           type="button"
-          aria-label="Next page"
+          aria-label={t("pagination.next")}
           disabled={page === totalPages}
           onClick={() => go(page + 1)}
         >
@@ -112,12 +114,12 @@ function Pagination({ page, totalPages, onPageChange }) {
 
       <div className="pagination-bottom">
         <span className="pagination-info" role="status">
-          Page {page} of {totalPages}
+          {t("pagination.pageInfo", { page, totalPages })}
         </span>
 
         <form className="pagination-jump" onSubmit={handleJump}>
           <label htmlFor="pagination-page-input">
-            Go to
+            {t("pagination.goTo")}
           </label>
 
           <input
@@ -131,13 +133,13 @@ function Pagination({ page, totalPages, onPageChange }) {
               setPageInput(e.target.value);
               setError("");
             }}
-            aria-label="Page number"
+            aria-label={t("pagination.pageNumber")}
             aria-invalid={Boolean(error)}
             aria-describedby={error ? "pagination-error" : undefined}
           />
 
           <button type="submit" className="pagination-go">
-            Go
+            {t("pagination.go")}
           </button>
         </form>
       </div>
