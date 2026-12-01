@@ -11,6 +11,9 @@
    "languageSwitcher": {
       "label": "Language"
    },
+   "footer": {
+      "copyright": "Copyright @ 2026 Team Rocket. All rights reserved."
+   },
    "filters": {
       "label": "Filters",
       "heading": "Filters",

@@ -11,6 +11,9 @@
    "languageSwitcher": {
       "label": "言語"
    },
+   "footer": {
+      "copyright": "著作権 @ 2026 Team Rocket. 無断転載を禁じます。"
+   },
    "filters": {
       "label": "フィルター",
       "heading": "フィルター",
