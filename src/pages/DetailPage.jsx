@@ -177,13 +177,13 @@ const { visibleGroups } = methodsWithMoves.reduce(
 
                      {is_legendary && (
                         <span className="status-badge status-legendary">
-                           {t("detail.legendary")}
+                           {t("filters.categories.legendary").toUpperCase()}
                         </span>
                      )}
 
                      {is_mythical && (
                         <span className="status-badge status-mythical">
-                           {t("detail.mythical")}
+                           {t("filters.categories.mythical").toUpperCase()}
                         </span>
                      )}
                   </div>

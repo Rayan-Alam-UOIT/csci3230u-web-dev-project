@@ -2,6 +2,7 @@
 
 import { Link, useLocation } from "react-router-dom";
 import { useLocalisedName } from "../hooks/useLocalisedName";
+import { useTranslation } from "react-i18next";
 import { prettifySlug } from "../utils/localisation";
 
 function PokemonCard({
@@ -11,6 +12,7 @@ function PokemonCard({
    index = 0,
    typeLabel = prettifySlug,
 }) {
+   const { t } = useTranslation();
    const location = useLocation();
 
    const formattedName =
@@ -100,13 +102,13 @@ function PokemonCard({
                <div className="card-status">
                   {is_legendary && (
                      <span className="status-badge status-legendary">
-                        LEGENDARY
+                        {t("filters.categories.legendary").toUpperCase()}
                      </span>
                   )}
 
                   {is_mythical && (
                      <span className="status-badge status-mythical">
-                        MYTHICAL
+                        {t("filters.categories.mythical").toUpperCase()}
                      </span>
                   )}
                </div>

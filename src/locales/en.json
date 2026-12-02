@@ -104,8 +104,6 @@
       "notFound": "We couldn't find a Pokémon with that ID.",
       "favourite": "Favourite",
       "favouriteAria": "Favourite {{name}}",
-      "legendary": "LEGENDARY",
-      "mythical": "MYTHICAL",
       "height": "Height",
       "weight": "Weight",
       "abilities": "Abilities",
