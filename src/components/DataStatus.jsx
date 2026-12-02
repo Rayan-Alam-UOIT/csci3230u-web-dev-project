@@ -1,12 +1,12 @@
 import { useTranslation } from "react-i18next";
 
-function DataStatus({ status, onRetry, loadingText }) {
+function DataStatus({ status, onRetry}) {
     const { t } = useTranslation();
     if (status === "loading") {
         return (
         <section className="empty-state-area" role="status" aria-live="polite">
             <div className="spinner" aria-hidden="true" />
-            <p>{loadingText ?? t("dataStatus.loading")}</p>
+            <p>{t("dataStatus.loading")}</p>
         </section>
         );
     }

@@ -1,4 +1,4 @@
-// AI-assisted - see AI-USAGE.md #<22, 26>
+// AI-assisted - see AI-USAGE.md #<22, 26, 30>
 
 // export const POKEMON_DATA_URL = "/data/sample.json";
 export const POKEMON_LIMIT = 1025;
@@ -7,7 +7,7 @@ export const GRAPHQL_URL = "https://graphql.pokeapi.co/v1beta2";
 export const ARTWORK_URL = (id) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
 
 export const REST_BATCH_SIZE = 20;
-export const NAME_LANGUAGES = ["en", "fr", "ja", "ja-Hrkt"];
+export const NAME_LANGUAGES = ["en", "fr", "ja", "ja-hrkt"];
 export const LIST_QUERY = `
    query PokemonList($limit: Int!) {
       pokemon(where: { id: { _lte: $limit } }, order_by: { id: asc }) {
@@ -60,10 +60,12 @@ export const DETAIL_QUERY = `
             }
             pokemonegggroups { egggroup { name } }
             pokemonspeciesflavortexts(
-               where: { language: { name: { _eq: "en" } } }
+               where: { language: { name: { _in: ${JSON.stringify(NAME_LANGUAGES)} } } }
                order_by: { version_id: asc }
-               limit: 1
-            ) { flavor_text }
+            ) {
+               flavor_text
+               language { name }
+            }
          }
       }
    }

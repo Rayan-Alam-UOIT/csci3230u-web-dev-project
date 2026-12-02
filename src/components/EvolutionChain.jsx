@@ -1,33 +1,39 @@
-// AI-assisted - see AI-USAGE.md #<5, 9>
+// AI-assisted - see AI-USAGE.md #<5, 9, 30, 31>
 
 import { Link } from "react-router-dom";
-import { titleCase } from "../utils/pokemonUtils";
+import { useTranslation } from "react-i18next";
+import { getLocalised, prettifySlug } from "../utils/localisation";
 import { useEvolutionChain } from "../hooks/useEvolutionChain";
 import { useMediaQuery } from "../hooks/useMediaQuery";
-import { useTranslation } from "react-i18next";
+import { useResourceLabel } from "../hooks/useResourceNames";
 
-function getEvolutionMethod(details) {
+function getEvolutionMethod(details, t, itemLabel) {
   const detail = details?.[0];
   if (!detail) return null;
 
-  if (detail.minLevel) return `Level ${detail.minLevel}`;
-  if (detail.item) return `Use ${titleCase(detail.item)}`;
-  if (detail.minHappiness) return "High Friendship";
-  if (detail.trigger === "trade") return "Trade";
+  if (detail.minLevel != null) return t("detail.evolutionMethods.level", { level: detail.minLevel });
+  if (detail.item) return t("detail.evolutionMethods.item", { item: itemLabel(detail.item) });
+  if (detail.minHappiness != null) return t("detail.evolutionMethods.friendship");
+  if (detail.trigger === "trade") return t("detail.evolutionMethods.trade");
 
-  return titleCase(detail.trigger ?? "Special Condition");
+  const trigger = detail.trigger === "other"
+    ? "special-condition"
+    : detail.trigger ?? "special-condition";
+  return t(`detail.evolutionTriggers.${trigger}`, {
+    defaultValue: prettifySlug(trigger),
+  });
 }
 
-function EvolutionCard({ evolution, isCurrent }) {
+function EvolutionCard({ evolution, isCurrent, name, t }) {
   return (
     <Link
       to={`/pokemon/${evolution.id}`}
       className={`evolution-card${isCurrent ? " is-current" : ""}`}
-      aria-label={`View ${titleCase(evolution.name)} details`}
+      aria-label={t("detail.viewDetails", { name })}
       aria-current={isCurrent ? "page" : undefined}
     >
       <img src={evolution.artwork} alt="" loading="lazy" />
-      <strong>{titleCase(evolution.name)}</strong>
+      <strong>{name}</strong>
       <small>#{String(evolution.id).padStart(3, "0")}</small>
     </Link>
   );
@@ -41,8 +47,9 @@ function chunk(items, size) {
   return groups;
 }
 
-function EvolutionNode({ node, chunkSize, currentId, isRoot = false }) {
-  const method = getEvolutionMethod(node.evolutionDetails);
+function EvolutionNode({ node, chunkSize, currentId, isRoot = false, t, lang, itemLabel }) {
+  const method = getEvolutionMethod(node.evolutionDetails, t, itemLabel);
+  const name = getLocalised(node.names, lang) ?? prettifySlug(node.name);
 
   const groups = node.evolvesTo.length === 0 ? [[]] : chunk(node.evolvesTo, chunkSize);
 
@@ -55,7 +62,7 @@ function EvolutionNode({ node, chunkSize, currentId, isRoot = false }) {
             <small>{method}</small>
           </div>
         )}
-        <EvolutionCard evolution={node} isCurrent={node.id === currentId} />
+        <EvolutionCard evolution={node} isCurrent={node.id === currentId} name={name} t={t} />
       </div>
 
       {children.length > 0 && (
@@ -66,6 +73,9 @@ function EvolutionNode({ node, chunkSize, currentId, isRoot = false }) {
               node={child}
               chunkSize={chunkSize}
               currentId={currentId}
+              t={t}
+              lang={lang}
+              itemLabel={itemLabel}
             />
           ))}
         </div>
@@ -79,23 +89,32 @@ function EvolutionNode({ node, chunkSize, currentId, isRoot = false }) {
 }
 
 function EvolutionChain({ speciesId }) {
+  const { t, i18n } = useTranslation();
+  const itemLabel = useResourceLabel("item");
   const { chain, status } = useEvolutionChain(speciesId);
   const isWide = useMediaQuery("(min-width: 40em)");
   const chunkSize = isWide ? Infinity : 2;
-  const { t } = useTranslation();
 
   return (
     <li className="evolution-section" aria-labelledby="evolution-heading">
       <h2 id="evolution-heading" className="detail-type">
-        EVOLUTION CHAIN
+        {t("detail.evolutionChain")}
       </h2>
 
-      {status === "loading" && <p role="status">{t("evolution.loading")}</p>}
-      {status === "error" && <p role="alert">{t("evolution.error")}</p>}
+      {status === "loading" && <p role="status">{t("detail.loadingEvolutions")}</p>}
+      {status === "error" && <p role="alert">{t("detail.evolutionError")}</p>}
 
       {status === "ok" && chain && (
         <div className="evolution-list">
-          <EvolutionNode node={chain} chunkSize={chunkSize} currentId={speciesId} isRoot />
+          <EvolutionNode
+            node={chain}
+            chunkSize={chunkSize}
+            currentId={speciesId}
+            isRoot
+            t={t}
+            lang={i18n.resolvedLanguage}
+            itemLabel={itemLabel}
+          />
         </div>
       )}
     </li>

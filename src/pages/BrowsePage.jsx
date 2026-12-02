@@ -1,4 +1,4 @@
-// AI-assisted - see AI-USAGE.md #25
+// AI-assisted - see AI-USAGE.md #<25, 31>
 
 import DataStatus from "../components/DataStatus";
 import FilterPanel from "../components/FilterPanel";
@@ -55,7 +55,7 @@ function BrowsePage({ searchQuery = "", onSearchChange }) {
          <FilterPanel filters={filters} />
 
          <h1 className="results-heading">
-            {t("browse.heading")} <span aria-hidden="true">•</span> {t("browse.results", { count: resultCount })}
+            {t("nav.pokemon")} <span aria-hidden="true">•</span> {t("browse.results", { count: resultCount })}
          </h1>
 
          {!hasResults ? (

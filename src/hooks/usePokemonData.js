@@ -1,9 +1,9 @@
-// AI-assisted - see AI-USAGE.md #<3, 22>
+// AI-assisted - see AI-USAGE.md #<3, 22, 32>
 
 import { useCallback, useEffect, useState } from "react";
 import { POKEAPI_BASE_URL, POKEMON_LIMIT, ARTWORK_URL, REST_BATCH_SIZE, LIST_QUERY } from "../constants/dataUrl";
 import { fetchJson } from "../utils/fetchJson"
-import { graphqlRequest } from "../utils/graphqlClient";
+import { graphqlRequest, isGraphqlDisabledError } from "../utils/graphqlClient";
 import { toPokemon } from "../utils/pokemonMapper";
 
 function fromGraphql(row) {
@@ -97,7 +97,9 @@ export function usePokemonData() {
             return;
          } catch (graphqlError) {
             if (signal.aborted) return;
-            console.warn("GraphQL load failed, falling back to REST", graphqlError);
+            if (!isGraphqlDisabledError(graphqlError)) {
+               console.warn("GraphQL load failed, falling back to REST", graphqlError);
+            }
          }
 
          try {

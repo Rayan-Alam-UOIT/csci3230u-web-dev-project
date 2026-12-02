@@ -1,4 +1,4 @@
-// AI-assisted - see AI-USAGE.md #<3, 27>
+// AI-assisted - see AI-USAGE.md #<3, 27, 31>
 
 import { useMemo, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
@@ -109,7 +109,7 @@ function GamePage() {
 
    return (
       <div className="page container">
-         <h1 className="page-title">{t("games.title")}</h1>
+         <h1 className="page-title">{t("nav.games")}</h1>
          <p className="page-subtitle"> {t("games.subtitle")}</p>
 
          <ul className="games-grid">
@@ -207,7 +207,7 @@ function GamePage() {
             {activeGame === "silhouette" && !isFinished && (
                <div>
                   <p className="silhouette__progress">
-                     {t("games.silhouette.progress", {
+                     {t("games.progress", {
                         current: silhouetteGame.roundIndex + 1,
                         total: silhouetteGame.roundCount,
                         score: silhouetteGame.score,
@@ -317,7 +317,7 @@ function GamePage() {
             {activeGame === "clues" && !isFinished && (
                <div>
                   <p className="clues__progress">
-                     {t("games.clues.progress", {
+                     {t("games.progress", {
                         current: cluesGame.clueRoundIndex + 1,
                         total: cluesGame.clueRoundCount,
                         score: cluesGame.score,

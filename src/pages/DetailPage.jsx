@@ -1,36 +1,42 @@
-// AI-assisted - see AI-USAGE.md #<18, 21>
+// AI-assisted - see AI-USAGE.md #<18, 21, 30, 31>
 
 import { useParams, Link, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import DataStatus from "../components/DataStatus";
 import { BASE_STAT_ROWS, SPRITE_GROUPS, SPRITE_VARIANTS } from "../constants/detailConstants";
 import { useCry } from "../hooks/useCry";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useFavourites } from "../hooks/useFavourites";
+import { useLocalisedPokemon } from "../hooks/useLocalisedPokemon";
 import { useMoveTypes } from "../hooks/useMoveTypes";
 import { usePokemonNavigation } from "../hooks/usePokemonNavigation";
-import { capitalize, titleCase } from "../utils/pokemonUtils";
+import { useResourceLabel } from "../hooks/useResourceNames";
+import { titleCase } from "../utils/pokemonUtils";
 import EvolutionChain from "../components/EvolutionChain";
 import { useMemo, useState } from "react";
 import {
    MOVE_METHOD_ORDER,
-   MOVE_METHOD_LABELS,
    getVersionGroups,
    groupMovesByMethod,
 } from "../utils/moveUtils";
 
 function DetailPage() {
-   useDocumentTitle("Pokéweb - Details");
-
+   const { t, i18n } = useTranslation();
+   useDocumentTitle(t("detail.documentTitle"));
    const { id } = useParams();
    const location = useLocation(); // AI-assisted
 
-   const { pokemon, previousPokemon, nextPokemon, status, retry } =
+   const { pokemon: pokemonData, previousPokemon, nextPokemon, status, retry } =
       usePokemonNavigation(id, location.state?.navigationIds); // AI-assisted
+   const pokemon = useLocalisedPokemon(pokemonData);
    const { isFavourite, toggleFavourite } = useFavourites();
    const { play: playCry, isPlaying, fillRef } = useCry(pokemon?.cryUrl);
+   const typeLabel = useResourceLabel("type");
 
    const origin = location.state?.from ?? "/";
-   const originLabel = origin.startsWith("/favourites") ? "Favourites" : "Pokémon";
+   const originLabel = origin.startsWith("/favourites")
+      ? t("nav.favourites")
+      : t("nav.pokemon");
 
    const {
       moveTypes,
@@ -65,11 +71,11 @@ function DetailPage() {
          <div className="page container">
             <nav>
                <Link to={origin} className="back-button">
-                  ‹ &nbsp; Back to {originLabel}
+                  ‹ &nbsp; {t("detail.backTo", { destination: originLabel })}
                </Link>
             </nav>
             <section className="empty-state-area" role="alert">
-               <p>We couldn't find a Pokémon with that ID.</p>
+               <p>{t("detail.notFound")}</p>
             </section>
          </div>
       );
@@ -78,29 +84,31 @@ function DetailPage() {
    if (status !== "ok") {
       return (
          <div className="page container">
-            <DataStatus
-               status={status}
-               onRetry={retry}
-               loadingText="Loading Pokémon details…"
-            />
+            <DataStatus status={status} onRetry={retry} />
          </div>
       );
    }
 
-   const formattedName = capitalize(pokemon.name);
+   const formattedName = pokemon.displayName;
 
    const { types, is_legendary, is_mythical, stats, artwork } =
       pokemon;
 
-   const availableSpriteGroups = SPRITE_GROUPS.map(({ key, label }) => {
+   const availableSpriteGroups = SPRITE_GROUPS.map(({ key }) => {
       const source = pokemon.spriteSets?.[key] ?? (key === "blackWhiteAnimated" ? pokemon.sprites : null);
 
       return {
          key,
-         label,
-         sprites: SPRITE_VARIANTS.flatMap(({ key: variant, label: variantLabel }) =>
+         label: key === "crystalAnimated"
+            ? t("detail.versionGroups.crystal")
+            : t(`detail.spriteGroups.${key}`),
+         sprites: SPRITE_VARIANTS.flatMap(({ key: variant }) =>
             source?.[variant]
-               ? [{ key: variant, label: variantLabel, src: source[variant] }]
+               ? [{
+                  key: variant,
+                  label: t(`detail.spriteVariants.${variant}`),
+                  src: source[variant],
+               }]
                : []
          ),
       };
@@ -133,15 +141,18 @@ const { visibleGroups } = methodsWithMoves.reduce(
    { visibleGroups: [], remaining: initialLimit}
 )
 
-   const abilities = pokemon.abilities.map(titleCase).join(", ");
-
-   const eggGroups = pokemon.eggGroups.map(titleCase).join(" / ");
+   const abilities = pokemon.abilities.map(({ label }) => label).join(", ");
+   const eggGroups = pokemon.eggGroups.map(({ label }) => label).join(" / ");
+   const formatMeasure = new Intl.NumberFormat(i18n.resolvedLanguage, {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+   });
 
    return (
       <div className="page container">
          <nav>
             <Link to={origin} className="back-button">
-               ‹ &nbsp; Back to {originLabel}
+               ‹ &nbsp; {t("detail.backTo", { destination: originLabel })}
             </Link>
          </nav>
 
@@ -166,32 +177,31 @@ const { visibleGroups } = methodsWithMoves.reduce(
 
                      {is_legendary && (
                         <span className="status-badge status-legendary">
-                           LEGENDARY
+                           {t("filters.categories.legendary").toUpperCase()}
                         </span>
                      )}
 
                      {is_mythical && (
                         <span className="status-badge status-mythical">
-                           MYTHICAL
+                           {t("filters.categories.mythical").toUpperCase()}
                         </span>
                      )}
                   </div>
 
                   <div className="card-row">
-                     {types.map((type) => (
+                     {types.map(({ slug, label }) => (
                         <span
-                           key={type}
-                           className={`card-value type type-${type}`}
+                           key={slug}
+                           className={`card-value type type-${slug}`}
                         >
-                           {" "}
-                           {type.toUpperCase()}{" "}
+                           {" "}{label}{" "}
                         </span>
                      ))}
 
                      <label className="fav">
                         <input
                            type="checkbox"
-                           aria-label={`Favourite ${formattedName}`}
+                           aria-label={t("detail.favouriteAria", { name: formattedName })}
                            checked={isFavourite(pokemon.id)}
                            onChange={() => toggleFavourite(pokemon.id)}
                         />
@@ -219,24 +229,24 @@ const { visibleGroups } = methodsWithMoves.reduce(
                         </svg>
                      </label>
 
-                     <span>Favourite</span>
+                     <span>{t("detail.favourite")}</span>
                   </div>
 
                   <div className="head-stats">
-                     <span className="card-label">Height:</span>
+                     <span className="card-label">{t("detail.height")}:</span>
                      <span className="card-value">
-                        {pokemon.heightM.toFixed(1)}m
+                        {formatMeasure.format(pokemon.heightM)} m
                      </span>
 
-                     <span className="card-label">Weight:</span>
+                     <span className="card-label">{t("detail.weight")}:</span>
                      <span className="card-value">
-                        {pokemon.weightKg.toFixed(1)} kg
+                        {formatMeasure.format(pokemon.weightKg)} kg
                      </span>
 
-                     <span className="card-label">Abilities:</span>
+                     <span className="card-label">{t("detail.abilities")}:</span>
                      <span className="card-value">{abilities}</span>
 
-                     <span className="card-label">Egg Group:</span>
+                     <span className="card-label">{t("detail.eggGroup")}:</span>
                      <span className="card-value">{eggGroups}</span>
                   </div>
                   <div className="artwork-shiny-section">
@@ -249,7 +259,7 @@ const { visibleGroups } = methodsWithMoves.reduce(
                            >
                               <img
                                  src={artwork.shiny}
-                                 alt={`${formattedName} shiny official artwork`}
+                                 alt={t("detail.shinyArtwork", { name: formattedName })}
                                  className="artwork-shiny-thumb-img"
                               />
                            </button>
@@ -259,7 +269,7 @@ const { visibleGroups } = methodsWithMoves.reduce(
                               id="artwork-shiny"
                               className="artwork-shiny-lightbox"
                               src={artwork.shiny}
-                              alt={`${formattedName} shiny official artwork, enlarged`}
+                              alt={t("detail.enlargedArtwork", { name: formattedName })}
                            />
                         </li>
                      </ul>
@@ -268,9 +278,9 @@ const { visibleGroups } = methodsWithMoves.reduce(
             </li>
 
             <li className="pokedex-description">
-               <h2>Pokédex Description</h2>
+               <h2>{t("detail.pokedexDescription")}</h2>
                <p>
-                  {pokemon.description ?? "No Pokédex description available."}
+                  {pokemon.description ?? t("detail.noDescription")}
                </p>
             </li>
 
@@ -280,14 +290,14 @@ const { visibleGroups } = methodsWithMoves.reduce(
                <ul className="body-list">
                   <li className="body stats-card">
                      <div className="card-row">
-                        <span className="detail-type">BASE STATS</span>
+                        <span className="detail-type">{t("detail.baseStats")}</span>
                      </div>
 
                      <div className="base-stats-grid">
-                        {BASE_STAT_ROWS.map(({ label, stat }) => (
+                        {BASE_STAT_ROWS.map(({ stat }) => (
                            <div className="stat-item" key={stat}>
                               <span className="stat-label">
-                                 {label.replace(":", "")}
+                                 {t(`detail.stats.${stat.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase())}`)}
                               </span>
                               <span className="stat-value">{stats[stat]}</span>
                            </div>
@@ -297,18 +307,18 @@ const { visibleGroups } = methodsWithMoves.reduce(
 
                   <li className="body moves-card">
                      <div className="card-row">
-                        <span className="detail-type">MOVES ({totalMoves})</span>
+                        <span className="detail-type">{t("detail.moves", { count: totalMoves })}</span>
 
                         {versionGroups.length > 0 && (
                            <select
                               className="moves-version"
                               value={activeVersion}
                               onChange={(e) => setSelectedVersion(e.target.value)}
-                              aria-label="Game version"
+                              aria-label={t("detail.gameVersion")}
                            >
                               {versionGroups.map((group) => (
                                  <option key={group} value={group}>
-                                    {titleCase(group)}
+                                    {t(`detail.versionGroups.${group}`, { defaultValue: titleCase(group) })}
                                  </option>
                               ))}
                            </select>
@@ -317,15 +327,15 @@ const { visibleGroups } = methodsWithMoves.reduce(
 
                      {moveStatus === "loading" && (
                         <p role="status" aria-live="polite">
-                           Loading move types…
+                           {t("detail.loadingMoveTypes")}
                         </p>
                      )}
 
                      {moveStatus === "error" && (
                         <p role="alert">
-                           Some move types couldn't be loaded.{" "}
+                           {t("detail.moveTypesError")}{" "}
                            <button type="button" onClick={retryMoves}>
-                              Try again
+                              {t("dataStatus.retry")}
                            </button>
                         </p>
                      )}
@@ -333,7 +343,7 @@ const { visibleGroups } = methodsWithMoves.reduce(
                      {visibleGroups.map(({ method, list, shown }) => (
                         <section key={method} className="moves-group">
                            <h3 className="moves-group-heading">
-                              {MOVE_METHOD_LABELS[method]} ({list.length})
+                              {t(`detail.moveMethods.${method}`)} ({list.length})
                            </h3>
 
                            <div className="moves-grid">
@@ -341,20 +351,22 @@ const { visibleGroups } = methodsWithMoves.reduce(
                                  <div className="move-item" key={item.name}>
                                     <span className="move-name">
                                        {method === "level-up" && (
-                                          <span className="move-level">Lv. {item.level}</span>
+                                          <span className="move-level">
+                                             {t("detail.level", { level: item.level })}
+                                          </span>
                                        )}
-                                       {titleCase(item.name)}
+                                       {item.label}
                                     </span>
 
                                     {moveTypes[item.name] ? (
                                        <span
                                           className={`card-value type type-${moveTypes[item.name]}`}
                                        >
-                                          {titleCase(moveTypes[item.name])}
+                                          {typeLabel(moveTypes[item.name])}
                                        </span>
                                     ) : (
                                        <span className="move-type-fallback">
-                                          {moveStatus === "loading" ? "…" : "Unknown"}
+                                          {moveStatus === "loading" ? "…" : t("detail.unknown")}
                                        </span>
                                     )}
                                  </div>
@@ -363,7 +375,7 @@ const { visibleGroups } = methodsWithMoves.reduce(
                         </section>
                      ))}
 
-                     {totalMoves === 0 && <p>No moves available for this game.</p>}
+                     {totalMoves === 0 && <p>{t("detail.noMoves")}</p>}
 
                      {totalMoves > MOVE_LIMIT && (
                         <button
@@ -372,7 +384,9 @@ const { visibleGroups } = methodsWithMoves.reduce(
                            onClick={() => setShowAllMoves((prev) => !prev)}
                            aria-expanded={showAllMoves}
                         >
-                           {showAllMoves ? "Show Less" : `Show All ${totalMoves} Moves`}
+                           {showAllMoves
+                              ? t("detail.showLess")
+                              : t("detail.showAllMoves", { count: totalMoves })}
                         </button>
                      )}
                   </li>
@@ -382,12 +396,12 @@ const { visibleGroups } = methodsWithMoves.reduce(
 
          <section className="sprites-section body" aria-labelledby="sprites-heading">
             <h2 id="sprites-heading" className="sprites-heading">
-               Sprites &amp; Cry
+               {t("detail.spritesCry")}
             </h2>
 
             {!hasSprites && !hasCry && (
                <p className="empty-state-area">
-                  No sprites or cry available for this Pokémon.
+                  {t("detail.noSpritesOrCry")}
                </p>
             )}
 
@@ -411,7 +425,11 @@ const { visibleGroups } = methodsWithMoves.reduce(
                               <ul className="sprites-list">
                                  {group.sprites.map(({ key, label, src }) => {
                                     const popoverId = `sprite-${pokemon.id}-${group.key}-${key}`;
-                                    const spriteLabel = `${formattedName} ${group.label} ${label}`;
+                                    const spriteLabel = t("detail.spriteLabel", {
+                                       name: formattedName,
+                                       group: group.label,
+                                       variant: label,
+                                    });
 
                                     return (
                                        <li key={key} className="sprite-item">
@@ -419,7 +437,7 @@ const { visibleGroups } = methodsWithMoves.reduce(
                                              type="button"
                                              className="sprite-link"
                                              popoverTarget={popoverId}
-                                             aria-label={`Enlarge ${spriteLabel}`}
+                                             aria-label={t("detail.enlargeSprite", { label: spriteLabel })}
                                           >
                                              <img
                                                 src={src}
@@ -435,7 +453,7 @@ const { visibleGroups } = methodsWithMoves.reduce(
                                              id={popoverId}
                                              className="sprite-popover"
                                              src={src}
-                                             alt={`${spriteLabel}, enlarged`}
+                                             alt={t("detail.enlargedSprite", { label: spriteLabel })}
                                           />
                                        </li>
                                     );
@@ -445,7 +463,7 @@ const { visibleGroups } = methodsWithMoves.reduce(
                         ))}
                      </div>
                   ) : (
-                     <p>No sprites available for this Pokémon.</p>
+                     <p>{t("detail.noSprites")}</p>
                   )}
 
                   {hasCry && (
@@ -454,7 +472,7 @@ const { visibleGroups } = methodsWithMoves.reduce(
                            type="button"
                            className={`play-sound ${isPlaying ? "playing" : ""}`}
                            onClick={playCry}
-                           aria-label={`Play ${formattedName}'s cry`}
+                           aria-label={t("detail.playCry", { name: formattedName })}
                         >
 
                            {isPlaying ? (
@@ -482,7 +500,9 @@ const { visibleGroups } = methodsWithMoves.reduce(
                            )}
 
                            <span>
-                              {isPlaying ? "Playing Cry..." : "Play Cry"}
+                              {isPlaying
+                                 ? t("detail.playingCry")
+                                 : t("detail.playCryButton")}
                            </span>
                         </button>
 
@@ -502,7 +522,7 @@ const { visibleGroups } = methodsWithMoves.reduce(
                   className="nav-prev"
                   state={location.state}
                >
-                  &larr; Previous Pokemon
+                  &larr; {t("detail.previousPokemon")}
                </Link>
             )}
 
@@ -512,7 +532,7 @@ const { visibleGroups } = methodsWithMoves.reduce(
                   className="nav-next"
                   state={location.state}
                >
-                  Next Pokemon &rarr;
+                  {t("detail.nextPokemon")} &rarr;
                </Link>
             )}
          </nav>

@@ -1,4 +1,4 @@
-// AI-assisted - see AI-USAGE.md #<5, 13, 22, 26>
+// AI-assisted - see AI-USAGE.md #<5, 13, 22, 26, 30>
 
 import { POKEAPI_BASE_URL, ARTWORK_URL, NAME_LANGUAGES, SPRITES_BASE_URL, CRY_URL } from "../constants/dataUrl";
 import { SPRITE_KEYS } from "../constants/detailConstants";
@@ -12,6 +12,20 @@ function cleanDescription(text) {
         ?.replace(/[\n\f\r]+/g, " ")
         .replace(/\s+/g, " ")
         .trim() || null;
+}
+
+function isSupportedNameLanguage(language) {
+    return NAME_LANGUAGES.includes(language.toLowerCase());
+}
+
+function mapDescriptions(entries = []) {
+    return entries
+        .filter((entry) => isSupportedNameLanguage(entry.language.name))
+        .map((entry) => ({
+            name: cleanDescription(entry.flavor_text),
+            language: entry.language,
+        }))
+        .filter((entry) => entry.name);
 }
 
 function buildSpriteData(rawSprites = {}) {
@@ -40,14 +54,12 @@ function buildSpriteData(rawSprites = {}) {
 export function toPokemon(rawPokemon, rawSpecies) {
     const { sprites, spriteSets, artwork } = buildSpriteData(rawPokemon.sprites);
 
-    const descriptionEntry = rawSpecies.flavor_text_entries?.find(
-        (entry) => entry.language.name === "en"
-    );
+    const descriptions = mapDescriptions(rawSpecies.flavor_text_entries);
 
     return {
         id: rawPokemon.id,
         name: rawPokemon.name,
-        names: (rawSpecies.names ?? []).filter((n) => NAME_LANGUAGES.includes(n.language.name)),
+        names: (rawSpecies.names ?? []).filter((n) => isSupportedNameLanguage(n.language.name)),
         generation: rawSpecies.generation.name,
         types: rawPokemon.types.map((t) => t.type.name),
         is_legendary: rawSpecies.is_legendary,
@@ -71,7 +83,8 @@ export function toPokemon(rawPokemon, rawSpecies) {
         artwork,
         sprites,
         spriteSets,
-        description: cleanDescription(descriptionEntry?.flavor_text),
+        descriptions,
+        description: descriptions.find((entry) => entry.language.name === "en")?.name ?? null,
         cryUrl: rawPokemon.cries?.latest ?? null,
     };
 }
@@ -124,6 +137,7 @@ export function fromGraphqlDetail(row) {
     const { sprites, spriteSets, artwork } = buildSpriteData(absolutizeSprites(parsedSprites ?? {}));
 
     const species = row.pokemonspecy;
+    const descriptions = mapDescriptions(species.pokemonspeciesflavortexts);
 
     return {
         id: row.id,
@@ -147,7 +161,8 @@ export function fromGraphqlDetail(row) {
         },
         sprites,
         spriteSets,
-        description: cleanDescription(species.pokemonspeciesflavortexts?.[0]?.flavor_text),
+        descriptions,
+        description: descriptions.find((entry) => entry.language.name === "en")?.name ?? null,
         cryUrl: CRY_URL(row.id),
     };
 }
@@ -161,14 +176,17 @@ function toEvolutionDetail(detail) {
     };
 }
 
-export function toEvolutionChain(node) {
+export function toEvolutionChain(node, namesBySpecies = new Map()) {
     const id = Number(node.species.url.match(/\/(\d+)\/?$/)?.[1]);
 
     return {
         id,
         name: node.species.name,
+        names: namesBySpecies.get(node.species.name) ?? [],
         artwork: ARTWORK_URL(id),
         evolutionDetails: (node.evolution_details ?? []).map(toEvolutionDetail),
-        evolvesTo: (node.evolves_to ?? []).map(toEvolutionChain),
+        evolvesTo: (node.evolves_to ?? []).map((child) =>
+            toEvolutionChain(child, namesBySpecies)
+        ),
     };
 }

@@ -1,8 +1,12 @@
-// AI-assisted - see AI-USAGE.md #22
+// AI-assisted - see AI-USAGE.md #<22, 32>
 
 import { useCallback, useEffect, useState } from "react";
 import { POKEAPI_BASE_URL, DETAIL_QUERY } from "../constants/dataUrl";
-import { graphqlRequest, isGraphqlAvailable } from "../utils/graphqlClient";
+import {
+   graphqlRequest,
+   isGraphqlAvailable,
+   isGraphqlDisabledError,
+} from "../utils/graphqlClient";
 import { fromGraphqlDetail, toPokemon } from "../utils/pokemonMapper";
 
 const detailCache = new Map();
@@ -45,7 +49,9 @@ async function fetchDetail(id, signal) {
          return await fetchDetailViaGraphql(id, signal);
       } catch (graphqlError) {
          if (signal.aborted) throw graphqlError;
-         console.warn(`GraphQL detail failed for ${id}, falling back to REST`, graphqlError);
+         if (!isGraphqlDisabledError(graphqlError)) {
+            console.warn(`GraphQL detail failed for ${id}, falling back to REST`, graphqlError);
+         }
       }
    }
 

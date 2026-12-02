@@ -754,3 +754,86 @@ Currently my useResourceNames function simply returns a table of data. I need an
 ```
 
 - **What it produced & what I changed:** It created a hook, `useResourceLabel`, that uses `useResourceNames`. The hook returns a function that converts a slug into its translated name for the current language. I called it in `useCluesGame` (for "type"), passed the resulting `typeLabel` function into `generateClues` so the type clue values are translated, and replaced the hardcoded "None" with a `games.clues.none` translation key.
+
+---
+
+## Log
+
+### #30 - Details Page localization
+
+- **Date:** 2026-12-01
+- **Member:** Aryan Kashefi-Aazam
+- **Tool / model:** Github Copilot student tier
+- **Files:** `DataStatus.jsx`, `EvolutionChain.jsx`, `dataUrl.js`, `detailConstants.js`, `languages.js`, `useEvolutionChain.js`, `useLocalisedPokemon.js`, `useLocalisedPokemon.test.jsx`, `useResourceNames.js`, `useResourceNames.test.jsx`, `en.json`, `fr.json`, `ja.json`, `DetailPage.jsx`, `localisation.js`, `moveUtils.js`, `moveUtils.test.js`, `pokemonMapper.js`, `pokemonMapper.test.js`
+- **Prompt (verbatim):**
+
+```
+As of now we have a WIP on bringing this website to French and Japanese translations. As of now most of it has been implemeneted for the site-header, filters, and other hardcoded texts. The Clue Game minigame is supposedly using logic from useLocalisedPokemon.js to pull the translated texts from what I assume to be from the API.
+
+I want you to change the pokemon details page to also change it's text to the selected language from class="language-select" in a similar way that the Clues Game used @useLocalisedPokemon.js to pull translation from API. I.e. get the translation for the pokemons names, types, heigh, weight, abilities, egg group, pokedex descriptions, evolutions, moves (which include all the differen games from moves-version), its sprites, etc.
+
+Also translate hardcoded stuff such as (but not limited to) Play Cry for the cry-player, previous and next pokemon for the details-nav, the titles of each section in the details page, stats, favourite button, back-button, etc. The code currently follow WCAG, please try to keep it with the translations. Fall back to Rnglish translation if failure.
+```
+I then followed up with
+```
+This is good, but I do want to ask why do I not see translations for 1. the egg group types, 2. multiple games from the moves card (such as Xd, Colosseum, Legends Za, Blue Japan, Red Green Japan, Brilliant Diamond Shining Pearl, etc for Bulbasaur) 3. Game names under sprites and cry card (such as pokemon showdown for Bulbasaur)
+```
+
+
+- **What it produced & what I changed:** I will indicate what I changed personally.
+1. DataStatus.jsx:                Added errortext and retry text parameters to support localization
+2. EvolutionChain.jsx:            Replaced hardcoded english text with translated texts/labels depending on selected language.
+3. dataUrl.jsx:                   Fixed "ja-hrkt" capitalization AND updated LIST_QUERY for new localization
+4. detailConstants.js:            Removed hardcoded english labels for details page constants to be localized
+5. languages.js:                  Fixed "ja-hrkt" capitalization
+6. useEvolutionChain.js:          TBD
+7. useLocalisedPokemon.js:        `pokemon` as function param instead of `id` AND including eggGroups/description in its memo
+8. useLocalisedPokemon.text.jsx:  Testing pokemon details changing when selecting different langauges.
+9. useResourceNames.js:           Fixed "ja-hrkt" capitalization plus adding egg-groups.
+10. useResourceNames.text.jsx:    Test resource changes.
+11. en/fr/ja.json:                Added hardcoded values for details page
+12. DetailPage.jsx:               Replaced all labels and info to display the selected language.
+13. localisation.js               Makes sure the codes and localization names match
+14. moveUtils.js                  Updated with new games and updated getVersionGroups logic
+15. moveUtils.test.js             Test ordering of games.
+16. pokemonMapper.js              Updated logic
+17. pokemonMapper.text.js         Tests evolution chain and pokedex description for different languages.
+
+---
+
+## Log
+
+### #31 - localization trimming/confliction resolution.
+
+- **Date:** 2026-12-01
+- **Member:** Aryan Kashefi-Aazam
+- **Tool / model:** Github Copilot student tier
+- **Files:** `EvolutionChain.jsx`, `FilterPanel.jsx`,`useCluesGame.jsx`, `en.json`, `fr.json`, `ja.json`, `BrowsePage.jsx`, `DetailPage.jsx`, `FavouritesPage.jsx`, `GamePage.jsx`
+- **Prompt (verbatim):**
+
+```
+Some updates to main has happened. There are now duplicate constants in each of the 3 json files for languages. Please prune them so both uses come from a single constant instead of duplicates
+```
+
+
+- **What it produced & what I changed:** At first I manually was fixing conflicting issues founded between my changes and Wingfung's changes regarding localization. I then asked AI to resolve the rest of the duplicate issues itself.
+
+---
+
+## Log
+
+### #32 - API request fixs
+
+- **Date:** 2026-12-01
+- **Member:** Aryan Kashefi-Aazam
+- **Tool / model:** Github Copilot student tier
+- **Files:** `usePokemonData.js`, `usePokemonDetail.js`, `useResourceNames.js`, `useResourceNames.text.jsx`, `graphqlClient.js`, `graphqlClient.test.js`
+- **Prompt (verbatim):**
+
+```
+Help me fix these performance issues from the browsing page. I will provice what the Console says:
+<pasted console errors and warnings from detail and browsing page>
+```
+
+
+- **What it produced & what I changed:** Kept GraphQL failures from cascading and fixed the issues where the contents of the page would not load.
