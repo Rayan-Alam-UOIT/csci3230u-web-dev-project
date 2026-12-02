@@ -5,6 +5,7 @@
       "games": "Games"
    },
    "header": {
+      "title": "PokéWeb",
       "searchLabel": "Search Pokémon",
       "searchPlaceholder": "Search Pokémon..."
    },
@@ -13,6 +14,14 @@
    },
    "footer": {
       "copyright": "Copyright @ 2026 Team Rocket. All rights reserved."
+   },
+   "app": {
+      "loadingPage": "Loading page…"
+   },
+   "dataStatus": {
+      "loading": "Loading Pokémon…",
+      "error": "Sorry, we couldn't load Pokémon data. Please check your connection and try again.",
+      "retry": "Try again"
    },
    "filters": {
       "label": "Filters",
@@ -84,7 +93,7 @@
       "pageRangeError": "Enter a page between 1 and {{totalPages}}."
    },
    "browse": {
-      "documentTitle": "Pokéweb - Browse Pokémon",
+      "documentTitle": "PokéWeb - Browse Pokémon",
       "heading": "Pokémon",
       "results_one": "{{count}} result",
       "results_other": "{{count}} results",
@@ -92,8 +101,12 @@
       "emptyLabel": "No matching Pokémon"
    },
    "detail": {},
+   "evolution": {
+      "loading": "Loading evolutions…",
+      "error": "Unable to load evolutions."
+   },
    "favourites": {
-      "documentTitle": "Pokéweb - Favourites",
+      "documentTitle": "PokéWeb - Favourites",
       "title": "Your Favourites",
       "results_one": "Your saved Pokémon • {{count}} favourite",
       "results_other": "Your saved Pokémon • {{count}} favourites",
@@ -105,7 +118,7 @@
       "noMatch": "No Pokémon match your filters."
    },
    "games": {
-      "documentTitle": "Pokéweb - Games",
+      "documentTitle": "PokéWeb - Games",
       "title": "Games",
       "subtitle": "Choose a game to play.",
       "play": "PLAY",

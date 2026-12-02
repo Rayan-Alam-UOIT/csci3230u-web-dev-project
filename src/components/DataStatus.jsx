@@ -1,9 +1,12 @@
-function DataStatus({ status, onRetry, loadingText = "Loading Pokémon…" }) {
+import { useTranslation } from "react-i18next";
+
+function DataStatus({ status, onRetry, loadingText }) {
+    const { t } = useTranslation();
     if (status === "loading") {
         return (
         <section className="empty-state-area" role="status" aria-live="polite">
             <div className="spinner" aria-hidden="true" />
-            <p>{loadingText}</p>
+            <p>{loadingText ?? t("dataStatus.loading")}</p>
         </section>
         );
     }
@@ -11,8 +14,8 @@ function DataStatus({ status, onRetry, loadingText = "Loading Pokémon…" }) {
     if (status === "error") {
         return (
         <section className="empty-state-area" role="alert">
-            <p>Sorry, we couldn't load Pokémon data. Please check your connection and try again.</p>
-            <button type="button" onClick={onRetry}>Try again</button>
+            <p>{t("dataStatus.error")}</p>
+            <button type="button" onClick={onRetry}>{t("dataStatus.retry")}</button>
         </section>
         );
     }

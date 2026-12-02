@@ -5,6 +5,7 @@
       "games": "Jeux"
    },
    "header": {
+      "title": "PokéWeb",
       "searchLabel": "Rechercher un Pokémon",
       "searchPlaceholder": "Rechercher un Pokémon..."
    },
@@ -13,6 +14,14 @@
    },
    "footer": {
       "copyright": "Copyright @ 2026 Team Rocket. Tous droits réservés."
+   },
+   "app": {
+      "loadingPage": "Chargement de la page…"
+   },
+   "dataStatus": {
+      "loading": "Chargement des Pokémon…",
+      "error": "Désolé, nous n'avons pas pu charger les données des Pokémon. Vérifiez votre connexion et réessayez.",
+      "retry": "Réessayer"
    },
    "filters": {
       "label": "Filtres",
@@ -84,7 +93,7 @@
       "pageRangeError": "Saisissez un numéro de page entre 1 et {{totalPages}}."
    },
    "browse": {
-      "documentTitle": "Pokéweb - Parcourir les Pokémon",
+      "documentTitle": "PokéWeb - Parcourir les Pokémon",
       "heading": "Pokémon",
       "results_one": "{{count}} résultat",
       "results_other": "{{count}} résultats",
@@ -92,8 +101,12 @@
       "emptyLabel": "Aucun Pokémon correspondant"
    },
    "detail": {},
+   "evolution": {
+      "loading": "Chargement des évolutions…",
+      "error": "Impossible de charger les évolutions."
+   },
    "favourites": {
-      "documentTitle": "Pokéweb - Favoris",
+      "documentTitle": "PokéWeb - Favoris",
       "title": "Vos favoris",
       "results_one": "Vos Pokémon enregistrés • {{count}} favori",
       "results_other": "Vos Pokémon enregistrés • {{count}} favoris",
@@ -105,7 +118,7 @@
       "noMatch": "Aucun Pokémon ne correspond à vos filtres."
    },
    "games": {
-      "documentTitle": "Pokéweb - Jeux",
+      "documentTitle": "PokéWeb - Jeux",
       "title": "Jeux",
       "subtitle": "Choisissez un jeu.",
       "play": "JOUER",

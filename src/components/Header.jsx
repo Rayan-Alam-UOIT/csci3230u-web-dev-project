@@ -11,7 +11,7 @@ function Header({ searchQuery, onSearchChange, showSearch = true }) {
    return (
       <header className="site-header">
          <Link className="site-header__brand" to="/">
-            <span className="site-header__logo">POKÉWEB</span>
+            <span className="site-header__logo">{t("header.title")}</span>
 
             <img
                className="site-header__icon-img"

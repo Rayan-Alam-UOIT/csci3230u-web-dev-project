@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { titleCase } from "../utils/pokemonUtils";
 import { useEvolutionChain } from "../hooks/useEvolutionChain";
 import { useMediaQuery } from "../hooks/useMediaQuery";
+import { useTranslation } from "react-i18next";
 
 function getEvolutionMethod(details) {
   const detail = details?.[0];
@@ -81,6 +82,7 @@ function EvolutionChain({ speciesId }) {
   const { chain, status } = useEvolutionChain(speciesId);
   const isWide = useMediaQuery("(min-width: 40em)");
   const chunkSize = isWide ? Infinity : 2;
+  const { t } = useTranslation();
 
   return (
     <li className="evolution-section" aria-labelledby="evolution-heading">
@@ -88,8 +90,8 @@ function EvolutionChain({ speciesId }) {
         EVOLUTION CHAIN
       </h2>
 
-      {status === "loading" && <p role="status">Loading evolutions…</p>}
-      {status === "error" && <p role="alert">Unable to load evolutions.</p>}
+      {status === "loading" && <p role="status">{t("evolution.loading")}</p>}
+      {status === "error" && <p role="alert">{t("evolution.error")}</p>}
 
       {status === "ok" && chain && (
         <div className="evolution-list">
