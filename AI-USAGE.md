@@ -817,3 +817,23 @@ Some updates to main has happened. There are now duplicate constants in each of 
 
 
 - **What it produced & what I changed:** At first I manually was fixing conflicting issues founded between my changes and Wingfung's changes regarding localization. I then asked AI to resolve the rest of the duplicate issues itself.
+
+---
+
+## Log
+
+### #32 - API request fixs
+
+- **Date:** 2026-12-01
+- **Member:** Aryan Kashefi-Aazam
+- **Tool / model:** Github Copilot student tier
+- **Files:** `usePokemonData.js`, `usePokemonDetail.js`, `useResourceNames.js`, `useResourceNames.text.jsx`, `graphqlClient.js`, `graphqlClient.test.js`
+- **Prompt (verbatim):**
+
+```
+Help me fix these performance issues from the browsing page. I will provice what the Console says:
+<pasted console errors and warnings from detail and browsing page>
+```
+
+
+- **What it produced & what I changed:** Kept GraphQL failures from cascading and fixed the issues where the contents of the page would not load.

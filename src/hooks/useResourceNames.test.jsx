@@ -1,4 +1,4 @@
-// AI-assisted - see AI-USAGE.md #30
+// AI-assisted - see AI-USAGE.md #<30, 32>
 
 import { renderHook, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, test, vi } from "vitest";
@@ -10,7 +10,10 @@ const { fetchJsonMock, graphqlRequestMock } = vi.hoisted(() => ({
 }));
 
 vi.mock("../utils/fetchJson", () => ({ fetchJson: fetchJsonMock }));
-vi.mock("../utils/graphqlClient", () => ({ graphqlRequest: graphqlRequestMock }));
+vi.mock("../utils/graphqlClient", () => ({
+    graphqlRequest: graphqlRequestMock,
+    isGraphqlDisabledError: (error) => error?.name === "GraphqlDisabledError",
+}));
 
 describe("useResourceNames", () => {
     beforeEach(() => {

@@ -1,10 +1,10 @@
-// AI-assisted - see AI-USAGE.md #<28, 29, 30>
+// AI-assisted - see AI-USAGE.md #<28, 29, 30, 32>
 
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { NAME_LANGUAGES, POKEAPI_BASE_URL, REST_BATCH_SIZE } from "../constants/dataUrl";
 import { fetchJson } from "../utils/fetchJson"
-import { graphqlRequest } from "../utils/graphqlClient";
+import { graphqlRequest, isGraphqlDisabledError } from "../utils/graphqlClient";
 import { getLocalised, prettifySlug } from "../utils/localisation"
 
 const cache = new Map();
@@ -63,10 +63,12 @@ async function fetchNames(resource) {
     try {
         return await loadViaGraphql(resource);
     } catch (graphqlError) {
-        console.warn(
-            `GraphQL ${resource} names failed, falling back to REST`,
-            graphqlError
-        );
+        if (!isGraphqlDisabledError(graphqlError)) {
+            console.warn(
+                `GraphQL ${resource} names failed, falling back to REST`,
+                graphqlError
+            );
+        }
     }
 
     return loadViaRest(resource);

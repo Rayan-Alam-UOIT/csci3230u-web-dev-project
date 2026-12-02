@@ -1,9 +1,17 @@
-// AI-assisted - see AI-USAGE.md #22
+// AI-assisted - see AI-USAGE.md #<22, 32>
 
 import { GRAPHQL_URL } from "../constants/dataUrl";
 import { RATE_LIMIT_COOLDOWN_MS, ERROR_COOLDOWN_MS } from "../constants/graphqlConstants"
 
 let blockedUntil = 0;
+let requestQueue = Promise.resolve();
+
+class GraphqlDisabledError extends Error {
+   constructor() {
+      super("GraphQL is temporarily disabled, use REST");
+      this.name = "GraphqlDisabledError";
+   }
+}
 
 function blockFor(ms) {
    blockedUntil = Math.max(blockedUntil, Date.now() + ms);
@@ -13,9 +21,13 @@ export function isGraphqlAvailable() {
    return Date.now() >= blockedUntil;
 }
 
-export async function graphqlRequest(query, variables, signal) {
+export function isGraphqlDisabledError(error) {
+   return error instanceof GraphqlDisabledError;
+}
+
+async function performGraphqlRequest(query, variables, signal) {
    if (!isGraphqlAvailable()) {
-      throw new Error("GraphQL is temporarily disabled, use REST");
+      throw new GraphqlDisabledError();
    }
 
    try {
@@ -46,4 +58,15 @@ export async function graphqlRequest(query, variables, signal) {
       if (error.name !== "AbortError") blockFor(ERROR_COOLDOWN_MS);
       throw error;
    }
+}
+
+export function graphqlRequest(query, variables, signal) {
+   const request = requestQueue.then(() => {
+      if (signal?.aborted) {
+         throw new DOMException("The operation was aborted", "AbortError");
+      }
+      return performGraphqlRequest(query, variables, signal);
+   });
+   requestQueue = request.catch(() => {});
+   return request;
 }
