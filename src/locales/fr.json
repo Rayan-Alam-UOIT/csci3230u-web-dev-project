@@ -109,6 +109,7 @@
       "height": "Taille",
       "weight": "Poids",
       "abilities": "Talents",
+      "hiddenAbilities": "caché",
       "eggGroup": "Groupe d'œufs",
       "pokedexDescription": "Description du Pokédex",
       "noDescription": "Aucune description du Pokédex disponible.",
@@ -262,7 +263,7 @@
          "type1Clue": "Type 1",
          "type2Clue": "Type 2",
          "guessAria": "Vos prédictions",
-         "correct": "Correct! C'est {{name}}! Vous avez gagné {{points}} point{{suffix}}.",
+         "correct": "Correct ! C'est {{name}} ! Vous avez gagné {{points}} point{{suffix}}.",
          "incorrect": "Plus d'indices. C'était {{name}}.",
          "searchPlaceholder": "Commencez à saisir le nom d'un Pokémon",
          "submit": "Deviner"

@@ -108,6 +108,7 @@
       "height": "高さ",
       "weight": "重さ",
       "abilities": "とくせい",
+      "hiddenAbilities": "隠れ",
       "eggGroup": "タマゴグループ",
       "pokedexDescription": "ポケモン図鑑の説明",
       "noDescription": "ポケモン図鑑の説明はありません。",

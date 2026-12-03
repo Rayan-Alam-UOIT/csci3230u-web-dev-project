@@ -66,7 +66,10 @@ export function toPokemon(rawPokemon, rawSpecies) {
         is_mythical: rawSpecies.is_mythical,
         heightM: rawPokemon.height / 10,
         weightKg: rawPokemon.weight / 10,
-        abilities: rawPokemon.abilities.map((a) => a.ability.name),
+        abilities: rawPokemon.abilities.map((a) => ({
+            name: a.ability.name,
+            isHidden: a.is_hidden,
+        })),
         eggGroups: rawSpecies.egg_groups.map((g) => g.name),
         stats: Object.fromEntries(
             rawPokemon.stats.map((s) => [s.stat.name, s.base_stat]),
@@ -149,7 +152,10 @@ export function fromGraphqlDetail(row) {
         is_mythical: species.is_mythical,
         heightM: row.height / 10,
         weightKg: row.weight / 10,
-        abilities: row.pokemonabilities.map((a) => a.ability.name),
+        abilities: row.pokemonabilities.map((a) => ({
+            name: a.ability.name,
+            isHidden: a.is_hidden,
+        })),
         eggGroups: species.pokemonegggroups.map((g) => g.egggroup.name),
         stats: Object.fromEntries(
             row.pokemonstats.map((s) => [s.stat.name, s.base_stat]),

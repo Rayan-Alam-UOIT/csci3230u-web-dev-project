@@ -1,7 +1,7 @@
 // AI-assisted - see AI-USAGE.md #30
 
 import { describe, expect, test } from "vitest";
-import { toEvolutionChain, toPokemon } from "./pokemonMapper";
+import { fromGraphqlDetail, toEvolutionChain, toPokemon } from "./pokemonMapper";
 
 describe("localized Pokémon data mapping", () => {
     test("retains cleaned Pokédex descriptions for supported languages", () => {
@@ -10,7 +10,10 @@ describe("localized Pokémon data mapping", () => {
                 id: 25,
                 name: "pikachu",
                 types: [],
-                abilities: [],
+                abilities: [
+                    { ability: { name: "static" }, is_hidden: false },
+                    { ability: { name: "lightning-rod" }, is_hidden: true },
+                ],
                 stats: [],
                 moves: [],
                 sprites: {},
@@ -41,6 +44,40 @@ describe("localized Pokémon data mapping", () => {
         ]);
         expect(pokemon.names[0].name).toBe("フシギダネ");
         expect(pokemon.description).toBe("An electric mouse.");
+        expect(pokemon.abilities).toEqual([
+            { name: "static", isHidden: false },
+            { name: "lightning-rod", isHidden: true },
+        ]);
+    });
+
+    test("retains hidden-ability classification from GraphQL detail data", () => {
+        const pokemon = fromGraphqlDetail({
+            id: 25,
+            name: "pikachu",
+            height: 4,
+            weight: 60,
+            pokemontypes: [],
+            pokemonabilities: [
+                { ability: { name: "static" }, is_hidden: false },
+                { ability: { name: "lightning-rod" }, is_hidden: true },
+            ],
+            pokemonstats: [],
+            pokemonsprites: [],
+            pokemonmoves: [],
+            pokemonspecy: {
+                generation: { name: "generation-i" },
+                is_legendary: false,
+                is_mythical: false,
+                pokemonspeciesnames: [],
+                pokemonspeciesflavortexts: [],
+                pokemonegggroups: [],
+            },
+        });
+
+        expect(pokemon.abilities).toEqual([
+            { name: "static", isHidden: false },
+            { name: "lightning-rod", isHidden: true },
+        ]);
     });
 
     test("attaches translated species names throughout an evolution chain", () => {

@@ -22,7 +22,7 @@ const pokemon = {
     name: "pikachu",
     names: names("Pikachu", "Pikachu FR", "ピカチュウ"),
     types: ["electric"],
-    abilities: ["static"],
+    abilities: [{ name: "static", isHidden: false }],
     eggGroups: ["field"],
     moves: [{ name: "thunder-shock", details: [] }],
     descriptions: names("An electric mouse.", "Une souris électrique.", "でんきネズミ。"),
@@ -89,7 +89,7 @@ describe("useLocalisedPokemon", () => {
                 ...pokemon,
                 names: names("Bulbasaur", null, "フシギダネ"),
                 types: ["grass"],
-                abilities: ["overgrow"],
+                abilities: [{ name: "overgrow", isHidden: false }],
                 eggGroups: ["plant"],
                 moves: [],
                 descriptions: names("Seed Pokémon.", null, "たねポケモン。"),
@@ -100,6 +100,7 @@ describe("useLocalisedPokemon", () => {
         expect(result.current.displayName).toBe("フシギダネ");
         expect(result.current.types[0].label).toBe("くさ");
         expect(result.current.abilities[0].label).toBe("しんりょく");
+        expect(result.current.abilities[0].isHidden).toBe(false);
         expect(result.current.eggGroups[0].label).toBe("しょくぶつ");
         expect(result.current.description).toBe("たねポケモン。");
     });

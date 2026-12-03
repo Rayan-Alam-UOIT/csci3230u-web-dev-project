@@ -107,6 +107,7 @@
       "height": "Height",
       "weight": "Weight",
       "abilities": "Abilities",
+      "hiddenAbilities": "Hidden",
       "eggGroup": "Egg Group",
       "pokedexDescription": "Pokédex Description",
       "noDescription": "No Pokédex description available.",
