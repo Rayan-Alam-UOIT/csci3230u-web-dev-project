@@ -121,7 +121,7 @@
          "specialDefense": "とくぼう",
          "speed": "すばやさ"
       },
-      "moves": "わざ（{{count}})",
+      "moves": "わざ({{count}})",
       "gameVersion": "ゲームバージョン",
       "loadingMoveTypes": "わざのタイプを読み込み中…",
       "moveTypesError": "一部のわざのタイプを読み込めませんでした。",

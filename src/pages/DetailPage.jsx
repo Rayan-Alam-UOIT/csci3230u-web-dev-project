@@ -270,7 +270,7 @@ const { visibleGroups } = methodsWithMoves.reduce(
                         </div>
                         {hiddenAbilities.length > 0 && (
                            <div className="ability-group ability-group-hidden">
-                              <span className="card-label">{t("detail.hiddenAbilities")}:</span>
+                              <span className="card-label">{t("detail.hiddenAbilities")}</span>
                               <ul className="ability-list" role="list">
                                  {hiddenAbilities.map(({ slug, label }, index) => (
                                     <li key={slug}>

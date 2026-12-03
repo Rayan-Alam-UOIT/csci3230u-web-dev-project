@@ -149,11 +149,26 @@
 }
 
 .ability-group-hidden {
-    font-style: italic;
+    align-items: center;
+    gap: var(--space-2);
 }
 
 .ability-group-hidden .card-label {
-    font-weight: 400;
+    padding: 0.1em 0.6em;
+    border: var(--border-width) dashed var(--color-border);
+    border-radius: var(--radius-pill);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    font-style: normal;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+}
+
+.ability-group-hidden .ability-list {
+    font-style: italic;
+    color: var(--color-text-muted);
 }
 
 .card-label {
