@@ -141,7 +141,8 @@ const { visibleGroups } = methodsWithMoves.reduce(
    { visibleGroups: [], remaining: initialLimit}
 )
 
-   const abilities = pokemon.abilities.map(({ label }) => label).join(", ");
+   const regularAbilities = pokemon.abilities.filter(({ isHidden }) => !isHidden);
+   const hiddenAbilities = pokemon.abilities.filter(({ isHidden }) => isHidden);
    const eggGroups = pokemon.eggGroups.map(({ label }) => label).join(" / ");
    const formatMeasure = new Intl.NumberFormat(i18n.resolvedLanguage, {
       minimumFractionDigits: 1,
@@ -256,7 +257,31 @@ const { visibleGroups } = methodsWithMoves.reduce(
                      </span>
 
                      <span className="card-label">{t("detail.abilities")}:</span>
-                     <span className="card-value">{abilities}</span>
+                     <div className="card-value ability-groups">
+                        <div className="ability-group">
+                           <ul className="ability-list" role="list">
+                              {regularAbilities.map(({ slug, label }, index) => (
+                                 <li key={slug}>
+                                    {index > 0 && <span aria-hidden="true">, </span>}
+                                    {label}
+                                 </li>
+                              ))}
+                           </ul>
+                        </div>
+                        {hiddenAbilities.length > 0 && (
+                           <div className="ability-group ability-group-hidden">
+                              <span className="card-label">{t("detail.hiddenAbilities")}:</span>
+                              <ul className="ability-list" role="list">
+                                 {hiddenAbilities.map(({ slug, label }, index) => (
+                                    <li key={slug}>
+                                       {index > 0 && <span aria-hidden="true">, </span>}
+                                       {label}
+                                    </li>
+                                 ))}
+                              </ul>
+                           </div>
+                        )}
+                     </div>
 
                      <span className="card-label">{t("detail.eggGroup")}:</span>
                      <span className="card-value">{eggGroups}</span>

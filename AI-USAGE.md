@@ -836,7 +836,7 @@ Some updates to main has happened. There are now duplicate constants in each of 
 - **Date:** 2026-12-01
 - **Member:** Aryan Kashefi-Aazam
 - **Tool / model:** Github Copilot Student Tier
-- **Files:** `usePokemonData.js`, `usePokemonDetail.js`, `useResourceNames.js`, `useResourceNames.text.jsx`, `graphqlClient.js`, `graphqlClient.test.js`
+- **Files:** `usePokemonData.js`, `usePokemonDetail.js`, `useResourceNames.js`, `useResourceNames.test.jsx`, `graphqlClient.js`, `graphqlClient.test.js`
 - **Prompt (verbatim):**
 
 ```
@@ -932,3 +932,38 @@ Could you please help me fix these issues?
 ```
 
 - **What it produced & what I changed:** It found that normalize removed every non-Latin character, causing Japanese Pokémon names to normalize to an empty string. That also let a blank guess match the first Pokémon. It updated normalization to retain Unicode letters and numbers, ignore Latin accents and punctuation, and treat hiragana and katakana as equivalent while preserving voiced kana. The autocomplete now blocks blank guesses and submits the canonical name alongside the localized label. The clue game uses the canonical name for answer checking and the localized label in guess history. Both correct and incorrect feedback now display the localized answer.
+
+---
+
+## Log
+
+### #36 - Separate Regular and Hidden abilities
+
+- **Date:** 2026-12-03
+- **Member:** Aryan Kashefi-Aazam
+- **Tool / model:** GitHub Copilot in VS Code
+- **Files:** `detail-styles.css`, `dataUrl.js`, `useLocalisedPokemon.js`, `useLocalisedPokemon.test.jsx`, `en.json`, `fr.json`, `ja.json`, `DetailPage.jsx`, `pokemonMapper.js`, `pokemonMapper.test.js`
+- **Prompt (verbatim):**
+
+```
+As of now in our details page, we display the abilities of a pokemon in the head of the page as a list which seperate the abilities by ", ".  Please seperate these abilities as Regular and Hidden instead of how it is combined right now.
+
+After figuring out how to seperate and implement them (with the localization AND WCAG in mind), give ideas on how to reformat the head card.
+
+Keep in mind we are assuming there will always be Regular abilities on every pokemon, but there will sometimes not be hidden.
+
+I was thinking of adding the hidden label to the right of the abilities label. It could also be possible to put it as another entry in the head-stats, but that would cause issues because the head-image stretches to fit, so another entry would make it look weird.
+```
+followed up with:
+```
+This is good. A few changes. Remove the "Regular:" text prior to the regular ability. Keep the weight/thickness of the ability names as bold and make the weight/thickness of the "Hidden: " label the same as what "weight, height, egg group" weight is to keep consistancy.
+I also want the "Hidden: " label and all of the hidden abilities listed in italics.
+
+After you do this, explain all the changes you made so far (including the changes from the last prompt) and why.
+```
+
+- **What it produced & what I changed:** Overall, all it has done was seperate the "abilities" row in the head card of the details page into a more complex part that shows abilities and hidden ability's next to them if the latter is available, so:
+1. It added new CSS to format the text how I wanted it.
+2. Changed the GraphQL inquiry to include an isHidden flag.
+3. Added constant for locales to display the label "Hidden:" 
+4. Changed a lot of logic that would assume abilities as a whole into handling hiddenVSnon-hidden items (useLocalisedPokemon, useLocalisedPokemon.text.jsx, DetailPage.jsx, pokemonMapper.js, pokemonMapper.test.js)

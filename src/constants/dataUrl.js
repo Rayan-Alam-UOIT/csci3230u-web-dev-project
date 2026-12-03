@@ -39,7 +39,7 @@ export const DETAIL_QUERY = `
          height
          weight
          pokemontypes(order_by: { slot: asc }) { type { name } }
-         pokemonabilities(order_by: { slot: asc }) { ability { name } }
+         pokemonabilities(order_by: { slot: asc }) { is_hidden ability { name } }
          pokemonstats(order_by: { stat_id: asc }) { base_stat stat { name } }
          pokemonsprites { sprites }
          pokemonmoves(order_by: [{ move_id: asc }, { version_group_id: asc }]) {
