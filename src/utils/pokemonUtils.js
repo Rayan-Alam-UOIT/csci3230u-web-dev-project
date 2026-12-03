@@ -3,9 +3,14 @@
 export function normalize(text) {
    return text
       .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/(\p{Script=Latin})\p{M}+/gu, "$1")
+      .normalize("NFC")
+      .replace(
+         /[\u3041-\u3096]/g,
+         (character) => String.fromCharCode(character.charCodeAt(0) + 0x60), // AI-assisted - see AI-USAGE.md #35
+      )
       .toLowerCase()
-      .replace(/[^a-z0-9]/g, "");
+      .replace(/[^\p{L}\p{N}]/gu, ""); // AI-assisted - see AI-USAGE.md #35
 }
 
 export function capitalize(name) {

@@ -71,14 +71,18 @@ export function useCluesGame() {
       setClueRoundComplete(false);
    }
 
-   function submitGuess(value) {
+   function submitGuess(value, displayName = value) {
+      // AI-assisted - see AI-USAGE.md #35
       if (!started || finished || clueRoundComplete || !currentPokemon) return;
 
       const guess = value.trim();
       if (!guess) return;
 
       const correct = normalize(guess) === normalize(currentPokemon.name);
-      const nextGuesses = [...guesses, { text: guess, correct }];
+      const nextGuesses = [
+         ...guesses,
+         { text: displayName, value: guess, correct }, // AI-assisted - see AI-USAGE.md #35
+      ];
       setGuesses(nextGuesses);
 
       if (correct) {

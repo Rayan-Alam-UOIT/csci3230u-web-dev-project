@@ -1,4 +1,4 @@
-// AI-assisted - see AI-USAGE.md #<3>
+// AI-assisted - see AI-USAGE.md #<3, 35>
 
 import { useMemo, useState } from "react";
 import { MAX_SUGGESTIONS } from "../constants/gameConstants";
@@ -17,7 +17,7 @@ export function useGuessAutocomplete({
    const suggestions = useMemo(() => {
       const query = normalize(guess);
       if (!query) return [];
-      const guessed = new Set(guesses.map((g) => normalize(g.text)));
+      const guessed = new Set(guesses.map((g) => normalize(g.value ?? g.text)));
       const available = allNames.filter(
          (pokemon) => !guessed.has(normalize(pokemon.value)),
       );
@@ -32,17 +32,23 @@ export function useGuessAutocomplete({
       return [...starts, ...contains].slice(0, MAX_SUGGESTIONS);
    }, [guess, guesses, allNames]);
 
-   const matchedName = allNames.find(
-      (pokemon) =>
-         normalize(pokemon.label) === normalize(guess) ||
-         normalize(pokemon.value) === normalize(guess),
-   );
+   const normalizedGuess = normalize(guess);
+   const matchedName = normalizedGuess
+      ? allNames.find(
+           (pokemon) =>
+              normalize(pokemon.label) === normalizedGuess ||
+              normalize(pokemon.value) === normalizedGuess,
+        )
+      : undefined;
    const alreadyGuessed = matchedName
-      ? guesses.some((g) => normalize(g.text) === normalize(matchedName.value))
+      ? guesses.some(
+           (g) => normalize(g.value ?? g.text) === normalize(matchedName.value),
+        )
       : false;
    const canGuess =
       !alreadyGuessed &&
-      (allNames.length === 0 ? guess.trim() !== "" : Boolean(matchedName));
+      guess.trim() !== "" &&
+      (allNames.length === 0 || Boolean(matchedName));
    const listOpen = showSuggestions && suggestions.length > 0 && !disabled;
 
    function reset() {
@@ -90,9 +96,12 @@ export function useGuessAutocomplete({
       }
 
       if (!canGuess || disabled) return;
-      const text = matchedName?.value ?? guess.trim();
+      const pokemon = matchedName ?? {
+         value: guess.trim(),
+         label: guess.trim(),
+      };
 
-      onSubmit(text);
+      onSubmit(pokemon.value, pokemon.label);
       reset();
    }
 
