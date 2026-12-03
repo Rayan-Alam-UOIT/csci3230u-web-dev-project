@@ -152,8 +152,20 @@ const { visibleGroups } = methodsWithMoves.reduce(
       <div className="page container">
          <nav>
             <Link to={origin} className="back-button">
-               ‹ &nbsp; {t("detail.backTo", { destination: originLabel })}
-            </Link>
+                  <svg
+                     viewBox="0 0 24 24"
+                     aria-hidden="true"
+                     fill="none"
+                     stroke="currentColor"
+                     strokeWidth="2.5"
+                     strokeLinecap="round"
+                     strokeLinejoin="round"
+                  >
+                     <path d="M19 12H5" />
+                     <path d="m12 19-7-7 7-7" />
+                  </svg>
+                  {t("detail.backTo", { destination: originLabel })}
+               </Link>
          </nav>
 
          <ul className="card-list">
@@ -311,6 +323,8 @@ const { visibleGroups } = methodsWithMoves.reduce(
 
                         {versionGroups.length > 0 && (
                            <select
+                              id="moves-version"
+                              name="version"
                               className="moves-version"
                               value={activeVersion}
                               onChange={(e) => setSelectedVersion(e.target.value)}

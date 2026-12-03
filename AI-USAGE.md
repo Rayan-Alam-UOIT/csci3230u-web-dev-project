@@ -763,7 +763,7 @@ Currently my useResourceNames function simply returns a table of data. I need an
 
 - **Date:** 2026-12-01
 - **Member:** Aryan Kashefi-Aazam
-- **Tool / model:** Github Copilot student tier
+- **Tool / model:** Github Copilot Student Tier
 - **Files:** `DataStatus.jsx`, `EvolutionChain.jsx`, `dataUrl.js`, `detailConstants.js`, `languages.js`, `useEvolutionChain.js`, `useLocalisedPokemon.js`, `useLocalisedPokemon.test.jsx`, `useResourceNames.js`, `useResourceNames.test.jsx`, `en.json`, `fr.json`, `ja.json`, `DetailPage.jsx`, `localisation.js`, `moveUtils.js`, `moveUtils.test.js`, `pokemonMapper.js`, `pokemonMapper.test.js`
 - **Prompt (verbatim):**
 
@@ -807,7 +807,7 @@ This is good, but I do want to ask why do I not see translations for 1. the egg 
 
 - **Date:** 2026-12-01
 - **Member:** Aryan Kashefi-Aazam
-- **Tool / model:** Github Copilot student tier
+- **Tool / model:** Github Copilot Student Tier
 - **Files:** `EvolutionChain.jsx`, `FilterPanel.jsx`,`useCluesGame.jsx`, `en.json`, `fr.json`, `ja.json`, `BrowsePage.jsx`, `DetailPage.jsx`, `FavouritesPage.jsx`, `GamePage.jsx`
 - **Prompt (verbatim):**
 
@@ -826,7 +826,7 @@ Some updates to main has happened. There are now duplicate constants in each of 
 
 - **Date:** 2026-12-01
 - **Member:** Aryan Kashefi-Aazam
-- **Tool / model:** Github Copilot student tier
+- **Tool / model:** Github Copilot Student Tier
 - **Files:** `usePokemonData.js`, `usePokemonDetail.js`, `useResourceNames.js`, `useResourceNames.text.jsx`, `graphqlClient.js`, `graphqlClient.test.js`
 - **Prompt (verbatim):**
 
@@ -837,3 +837,63 @@ Help me fix these performance issues from the browsing page. I will provice what
 
 
 - **What it produced & what I changed:** Kept GraphQL failures from cascading and fixed the issues where the contents of the page would not load.
+
+---
+
+## Log
+
+### #33 - Fix Localised Name Search
+
+- **Date:** 2026-12-02
+- **Member:** Rayan Alam
+- **Tool / model:** free-tier Claude (Claude Sonnet 5.5)
+- **Files:** `src/utils/searchUtils.js`
+- **Prompt (verbatim):**
+
+```
+The search bar only matches English names in all three languages. What files do you need to fix this?
+```
+
+follow-up prompts:
+
+```
+<usePokemonFilters.js, Header.jsx, usePokemonData.js, searchUtils.js and localisation.js code>
+```
+
+```
+When I type a letter, the whole page goes blank.
+```
+
+```
+Does the search handle special characters like spaces, hyphens, the apostrophe in Farfetch'd, and periods? Both the pretty names and the slugs should work.
+```
+
+- **What it produced & what I changed:** It found that `matchesSearch` read `names.en` and `names[lang]` as object keys, but after the switch to `getLocalised` (#28), `names` is an array, so only the slug was ever searched. It rewrote the function to collect every name for the current language and its aliases (so Japanese matches both `ja` and `ja-Hrkt`) plus English. The blank page was a missing `LANG_ALIASES` import on my part. For punctuation, it explained that spaces and apostrophes had to match the slug or the name exactly, and added a `compact` helper that strips everything except letters, digits and combining marks on both the query and the names. At first I only applied it to the query side, which is why spaces didn't work, but after applying it to both sides, "mr mime", "farfetch'd", "ho oh", "type null", "evoli" and Japanese names all match. I kept `normalize` unchanged in case other files rely on it.
+
+---
+
+## Log
+
+### #34 - Header Overlap and Form Field Warnings
+
+- **Date:** 2026-12-02
+- **Member:** Rayan Alam
+- **Tool / model:** free-tier Claude (Claude Sonnet 5.5)
+- **Files:** `css/global-styles.css`, `src/components/PokemonCard.jsx`, `src/components/selectForms/MultiSelect.jsx`
+- **Prompt (verbatim):**
+
+```
+Two issues were reported to me. First, the nav links overlap with the language switcher and search bar when the page width is reduced. Second, Chrome flagged that the game version select in the moves card doesn't have an id or name. What do these mean and how do I fix them?
+```
+
+follow-up prompts:
+
+```
+<global-styles.css, NavBar.jsx, DetailPage.jsx and LanguageSwitcher.jsx code>
+```
+
+```
+<git grep output listing every input and select in src>
+```
+
+- **What it produced & what I changed:** It explained that from 50em, the header used a `1fr auto 1fr` grid, which gives the search area only half the leftover space, and that `min-width: 0` on `.site-header__actions` let it overflow into the nav. It changed the grid to `auto 1fr auto` and moved both header breakpoints from 50em to 62em, so the wrapped layout is used until everything fits on one line. I tested the breakpoint in French, since it has the longest labels. For the Chrome warning, it explained that form fields need an `id` or `name` for autofill. It checked every `<input>` and `<select>` in the project, and the ones missing both were the favourite checkbox in `PokemonCard.jsx` and the MultiSelect checkboxes. Since those repeat on the page, I gave them a shared `name` instead of an `id`. The Detail Page fixes (the version select and the favourite checkbox) were passed to the teammate who owns that page.
