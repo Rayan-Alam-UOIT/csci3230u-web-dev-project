@@ -1,4 +1,4 @@
-// AI-assisted - see AI-USAGE.md #<10, 21>
+// AI-assisted - see AI-USAGE.md #<10, 21, 34>
 
 import { Link, useLocation } from "react-router-dom";
 import { useLocalisedName } from "../hooks/useLocalisedName";
@@ -60,7 +60,8 @@ function PokemonCard({
                <label className="fav">
                   <input
                      type="checkbox"
-                     aria-label={`Favourite ${displayName}`}
+                     name="favourite"
+                     aria-label={t("detail.favouriteAria", { name: displayName })}
                      checked={pokemon.is_favourite}
                      onChange={() => onToggleFavourite?.(pokemon.id)}
                   />

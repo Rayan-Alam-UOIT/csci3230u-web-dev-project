@@ -1,4 +1,4 @@
-// AI-assisted - see AI-USAGE.md #<21, 25>
+// AI-assisted - see AI-USAGE.md #<21, 25, 34>
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -70,6 +70,8 @@ function MultiSelect({ label, options, selected, onChange,  getLabel = (value) =
               <label>
                 <input
                   type="checkbox"
+                  name={label}
+                  value={option}
                   checked={selected.includes(option)}
                   onChange={() => toggle(option)}
                 />

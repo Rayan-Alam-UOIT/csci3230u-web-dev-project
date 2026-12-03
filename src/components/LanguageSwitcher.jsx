@@ -29,6 +29,7 @@ function LanguageSwitcher() {
 
          <select
             id="language-select"
+            name="language"
             className="language-switcher__select"
             value={i18n.resolvedLanguage}
             onChange={(e) => i18n.changeLanguage(e.target.value)}
