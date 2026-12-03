@@ -163,6 +163,7 @@ Please help me turn my font sizes, colours, and other properties in my css files
 ## Log
 
 ### #9 - Turning Evolution Chain into a Tree
+
 - **Date:** 2026-11-15
 - **Member:** Mason Shipton
 - **Tool / model:** free-tier Claude (Claude Sonnet 5.5)
@@ -172,27 +173,31 @@ Please help me turn my font sizes, colours, and other properties in my css files
 ```
 So I have this js and JSX code here. And the code works well for the most part. For a Pokemon like Bulbasaur, it perfectly shows it's evolution line. However, they are other Pokemon, like for example Slowpoke, which can evolve into two separate Pokemon. And this current code does not capture that well. It displays it still as a line, as if Slowpoke -> Slowbro -> Slowking. How can we change this code to reflect this, while still keeping the structure for pokemon like Bulbasaur?
 ```
-- **What it produced & what I changed:** It produced a new helper function (`buildTree`) for the `useEvolutionChain.js` hook that keeps the tree structure of some Pokemon's evolutions. Previously, the code would flatten a Pokemon's evolutions, so for Pokemon with branching evolutions, the sructure would be lost. It produced changes to `EvolutionChain.jsx` to follow the new structure of `useEvolutionChain.js`. In addition to the necessary changes to the JSX code to work with the new hook structure, Claude also changed `EvolutionChain.jsx` to have `EvolutionCard` and `EvolutionNode` be separate functions. I considered reversing that but I thought keeping it was for the best. Finally, Claude produced new CSS classes for the changes it made to JSX. While the code was no longer flattening the evolution list, Claude's code still did not display the Pokemon's evolution list correctly. For small screens, the evolution list would expand outside the box. I fixed this by changing the flex property of Claude's new classes (making `evolution-node`, `evolution-method`, and `evolution-branch` flexboxes). After this, there was still an issue for Pokemon with two or more evolutions, where it only shows the branching behaviour for the first two evolutions:
-E.g.,
-  ```
-   Eevee
-    \/               \/
-  Vaporeon        Jolteon
-    \/               \/
-  Flareon          Espeon
-    \/               \/
-    ...              ...
-  ```
-  I fixed this by making a new hook, `useMediaQuery.js`, so that for small screens, a copy of the child Pokemon is made for every two branching evolutions. So it's displayed on the screen like the following:
-  ```
-   Eevee
-    \/               \/
-  Vaporeon        Jolteon
 
-   Eevee
-    \/               \/
-  Flareon          Espeon
-  ```
+- **What it produced & what I changed:** It produced a new helper function (`buildTree`) for the `useEvolutionChain.js` hook that keeps the tree structure of some Pokemon's evolutions. Previously, the code would flatten a Pokemon's evolutions, so for Pokemon with branching evolutions, the sructure would be lost. It produced changes to `EvolutionChain.jsx` to follow the new structure of `useEvolutionChain.js`. In addition to the necessary changes to the JSX code to work with the new hook structure, Claude also changed `EvolutionChain.jsx` to have `EvolutionCard` and `EvolutionNode` be separate functions. I considered reversing that but I thought keeping it was for the best. Finally, Claude produced new CSS classes for the changes it made to JSX. While the code was no longer flattening the evolution list, Claude's code still did not display the Pokemon's evolution list correctly. For small screens, the evolution list would expand outside the box. I fixed this by changing the flex property of Claude's new classes (making `evolution-node`, `evolution-method`, and `evolution-branch` flexboxes). After this, there was still an issue for Pokemon with two or more evolutions, where it only shows the branching behaviour for the first two evolutions:
+  E.g.,
+
+   ```
+    Eevee
+     \/               \/
+   Vaporeon        Jolteon
+     \/               \/
+   Flareon          Espeon
+     \/               \/
+     ...              ...
+   ```
+
+   I fixed this by making a new hook, `useMediaQuery.js`, so that for small screens, a copy of the child Pokemon is made for every two branching evolutions. So it's displayed on the screen like the following:
+
+   ```
+    Eevee
+     \/               \/
+   Vaporeon        Jolteon
+
+    Eevee
+     \/               \/
+   Flareon          Espeon
+   ```
 
 ---
 
@@ -277,7 +282,6 @@ I don't understand the black line thing, is it supposed to look like that? Also 
 
 - **What it produced & what I changed:** It explained that the hover cut-off was caused by `overflow-x: auto` on `.evolution-list` clipping the card's upward lift, and fixed it with vertical padding. For Pokémon with 4 or more branches (Eevee), it added CSS using `:has(> :nth-child(4))` so the branches form a 2-column grid on tablets and a 3-column grid on large screens, while normal chains keep the existing layout. When Eevee's grid still read like a chain, it removed the arrows, moved the evolution method above each card, and added a bracket line from the base card to the group. It also explained the bracket and gave options to soften or remove it, plus a list of Pokémon to test (Eevee, Tyrogue, Wurmple, Slowpoke, Charmander, Ditto). [Update this line with what you did with the bracket line, e.g. softened it with `--color-border-subtle` or removed it.] I confirmed that regular chains were unaffected.
 
-
 ---
 
 ## Log
@@ -333,16 +337,17 @@ I want that on the Detail Page and Games Page, the search bar is not shown
 ## Log
 
 ### #15
+
 - **Date:** 2026-11-17
 - **Member:** Aryan Kashefi-Aazam
 - **Tool / model:** Google Search AI
 - **Files:** `src/hooks/useEvolutionChain.js`
 - **Prompt (verbatim):**
 
-  ```
-  I just realized this use effect captures a lot more, how to fix this?:
-  <The code in the file>
-  ```
+   ```
+   I just realized this use effect captures a lot more, how to fix this?:
+   <The code in the file>
+   ```
 
 - **What it produced & what I changed:** It produced the code needed to fix the pylint issues. I copied them verbatim and tested that this hook works as intended still
 
@@ -351,17 +356,18 @@ I want that on the Detail Page and Games Page, the search bar is not shown
 ## Log
 
 ### #16
+
 - **Date:** 2026-11-17
 - **Member:** Aryan Kashefi-Aazam
 - **Tool / model:** Google Search AI
 - **Files:** `src/hooks/useMediaQuery.js`
 - **Prompt (verbatim):**
 
-  ```
-  <after log #15>
-  Am I doing it right for this?:
-  <The code in the function>
-  ```
+   ```
+   <after log #15>
+   Am I doing it right for this?:
+   <The code in the function>
+   ```
 
 - **What it produced & what I changed:** It produced the code needed to fix the pylint issues. I copied them verbatim and tested that this hook works as intended still
 
@@ -370,17 +376,18 @@ I want that on the Detail Page and Games Page, the search bar is not shown
 ## Log
 
 ### #17
+
 - **Date:** 2026-11-17
 - **Member:** Aryan Kashefi-Aazam
 - **Tool / model:** Google Search AI
 - **Files:** `src/hooks/useMoveTypes.js`
 - **Prompt (verbatim):**
 
-  ```
-  <after log #16>
-  Please fix the synch set method pylint error here, please:
-  <The code in the file>
-  ```
+   ```
+   <after log #16>
+   Please fix the synch set method pylint error here, please:
+   <The code in the file>
+   ```
 
 - **What it produced & what I changed:** It produced the code needed to fix the pylint issues. I copied them verbatim and tested that this hook works as intended still
 
@@ -389,17 +396,18 @@ I want that on the Detail Page and Games Page, the search bar is not shown
 ## Log
 
 ### #18
+
 - **Date:** 2026-11-17
 - **Member:** Aryan Kashefi-Aazam
 - **Tool / model:** Google Search AI
 - **Files:** `src/pages/DetailsPage.jsx`
 - **Prompt (verbatim):**
 
-  ```
-  <after log #17>
-  I think I fixed it. I had this:
-  <The code in the function>
-  ```
+   ```
+   <after log #17>
+   I think I fixed it. I had this:
+   <The code in the function>
+   ```
 
 - **What it produced & what I changed:** It produced the code needed to fix the pylint issues. I copied them verbatim and tested that this hook works as intended still
 
@@ -452,7 +460,7 @@ Please review these files and identify the most effective initial optimizations,
 Provide specific, code changes for each file rather than rewriting entire components. Preserve the existing search, filtering, pagination, favourites, navigation, and responsive layout.
 ```
 
-- **What it produced & what I changed:** ChatGPT reviewed the Lighthouse performance results and the relevant application files to identify opportunities for improving initial page loading and rendering performance. It helped with targeted optimizations across the global stylesheet, header, Pokémon cards, grid, and application setup, focusing on resource loading and rendering efficiency. In particular, the Pokémon card images were configured to use lazy loading for non-priority images, eager loading and higher fetch priority for the first card, asynchronous decoding, and explicit image dimensions. The grid passes each card's index to support this loading priority. I applied the relevant changes while preserving the existing website design, navigation, search, filtering, pagination, and favourites functionality. 
+- **What it produced & what I changed:** ChatGPT reviewed the Lighthouse performance results and the relevant application files to identify opportunities for improving initial page loading and rendering performance. It helped with targeted optimizations across the global stylesheet, header, Pokémon cards, grid, and application setup, focusing on resource loading and rendering efficiency. In particular, the Pokémon card images were configured to use lazy loading for non-priority images, eager loading and higher fetch priority for the first card, asynchronous decoding, and explicit image dimensions. The grid passes each card's index to support this loading priority. I applied the relevant changes while preserving the existing website design, navigation, search, filtering, pagination, and favourites functionality.
 
 ---
 
@@ -521,8 +529,7 @@ Can we now change fetching for the Detail page to use GraphQL with REST API as a
 ```
 
 - **What it produced & what I changed:** For the first prompt, it produced an updated `usePokemonData.js` that uses GraphQL to fetch a list of Pokemon with select fields rather than individual queries for each Pokemon with all the fields (with REST API as a fallback). Furthermore, it produced an updated `dataUrl.js` now including `POKEAPI_BASE_URL`, `GRAPHQL_URL`, and `ARTWORK_URL`. Claude's updated `usePokemonData.js` stored the fetched Pokemon data in `localStorage`. I removed this since it's an expensive cache and may cause the user to miss new data. I moved new constants defined by Claude in `usePokemonData.js` (`REST_BATCH_SIZE`, `LIST_QUERY`) to `dataUrl.js`.
-For the second prompt, it produced a new file `usePokemonDetail.js` that, like the updated `usePokemonData.js`, uses GraphQL with REST API as a fallback. Unlike the updated `usePokemonData.js` though, it fetches the data for only a single Pokemon but still does a select list of fields, rather than all of them. It produced a refactored `usePokemonNavigation.js` that uses the new `usePokemonDetail.js` hook. For GraphQL, the move types come with the detail query. So `useMoveTypes.js` was changed only to be used when falling back to the REST API. The utils file `pokemonMapper.js` was changed to handle and map the GraphQL moves and details. Finally, Claude made `graphqlClient.js` which prevents GraphQL from being sent requests if the rate has been hit. For changes I made, I moved the constants it defined in `graphqlClient.js` and `useMoveTypes.js` to their own constants files `graphqlConstants.js` and `moveTypesConstants.js`. Furthermore, I changed `usePokemonData.js` to use the same `graphqlClient.js`. 
-
+  For the second prompt, it produced a new file `usePokemonDetail.js` that, like the updated `usePokemonData.js`, uses GraphQL with REST API as a fallback. Unlike the updated `usePokemonData.js` though, it fetches the data for only a single Pokemon but still does a select list of fields, rather than all of them. It produced a refactored `usePokemonNavigation.js` that uses the new `usePokemonDetail.js` hook. For GraphQL, the move types come with the detail query. So `useMoveTypes.js` was changed only to be used when falling back to the REST API. The utils file `pokemonMapper.js` was changed to handle and map the GraphQL moves and details. Finally, Claude made `graphqlClient.js` which prevents GraphQL from being sent requests if the rate has been hit. For changes I made, I moved the constants it defined in `graphqlClient.js` and `useMoveTypes.js` to their own constants files `graphqlConstants.js` and `moveTypesConstants.js`. Furthermore, I changed `usePokemonData.js` to use the same `graphqlClient.js`.
 
 ---
 
@@ -614,7 +621,7 @@ it got all smushed and is not the same height as the search bar
 - **Prompt (verbatim):**
 
 ```
-<FilterPanel.jsx and BrowsePage.jsx code> 
+<FilterPanel.jsx and BrowsePage.jsx code>
 new task: Translate the Search and Filter UI.
 Cover the SearchBar placeholder, FilterPanel labels, and the localized type, generation and region names in the filters, plus result counts and empty states.
 ```
@@ -719,6 +726,7 @@ So could I just easily add it right now for the Who's That Pokémon game?
 ## Log
 
 ### #28 - Shared Localized-Data Hooks
+
 - **Date:** 2026-11-29
 - **Member:** Mason Shipton
 - **Tool / model:** free-tier Claude (Claude Sonnet 5.5)
@@ -728,12 +736,12 @@ So could I just easily add it right now for the Who's That Pokémon game?
 ```
 Hello
 
-Currently my app retrieves Pokemon's names from the API in three languages (English, French, Japanese) and then a map of translated names is created in buildLocalizedNames. This works but I want to instead have a getLocalized(namesArray, lang) function that returns the name (name of the Pokemon, name of the type, name of the move, etc.) in the requested language with an English fallback. 
+Currently my app retrieves Pokemon's names from the API in three languages (English, French, Japanese) and then a map of translated names is created in buildLocalizedNames. This works but I want to instead have a getLocalized(namesArray, lang) function that returns the name (name of the Pokemon, name of the type, name of the move, etc.) in the requested language with an English fallback.
 
 I also want a similar function useLocalizedName(resource) that returns the resource (species, types, abilities and moves) in the current i18n language and a function useLocalizedPokemon(id) that return the entirety of the translated Pokemon (name, type, abilities, moves).
 ```
 
-- **What it produced & what I changed:** It produced four new files. The first was `localization.js` which has the `getLocalised(namesArray, lang)` function as well as an additional function it created `prettifySlug` which handles Pokemon like Mr. Mime, whose name the API returns as 'mr-mime'. The second was `useLocalizedName.js` which has the `useLocalizedName(resource)` function. The third was `useResourceNames.js`, a file that I did not request but which it made anyway to handle fetching translated names for types, abilities, and moves since `dataUrl.js` currently only fetches the translated Pokemon names. The final was `useLocalizedPokemon.js` which has the `useLocalizedPokemon(id)` function. I renamed the files, functions, and imports to change the 'z' to an 's' for Canadian English spelling. The constant `LANG_ALIASES` which was originally put in `localisation.js` I moved to the `language.js` constants file. I changed the `dataUrl.js` constants file to have a constant for the list of languages we are retrieving names for, changed the graphQL `LIST_QUERY` to reference that languages list and added fetching the translated names of Pokemon to the graphQL `DETAIL_QUERY` as well. I removed the `buildLocalizedNames` function in the `pokemonMapper.js` and updated all references to it in other files like `usePokemonData.js` or `useWhosThatPokemon` since it was no longer needed and instead changed those files to use our new hooks. 
+- **What it produced & what I changed:** It produced four new files. The first was `localization.js` which has the `getLocalised(namesArray, lang)` function as well as an additional function it created `prettifySlug` which handles Pokemon like Mr. Mime, whose name the API returns as 'mr-mime'. The second was `useLocalizedName.js` which has the `useLocalizedName(resource)` function. The third was `useResourceNames.js`, a file that I did not request but which it made anyway to handle fetching translated names for types, abilities, and moves since `dataUrl.js` currently only fetches the translated Pokemon names. The final was `useLocalizedPokemon.js` which has the `useLocalizedPokemon(id)` function. I renamed the files, functions, and imports to change the 'z' to an 's' for Canadian English spelling. The constant `LANG_ALIASES` which was originally put in `localisation.js` I moved to the `language.js` constants file. I changed the `dataUrl.js` constants file to have a constant for the list of languages we are retrieving names for, changed the graphQL `LIST_QUERY` to reference that languages list and added fetching the translated names of Pokemon to the graphQL `DETAIL_QUERY` as well. I removed the `buildLocalizedNames` function in the `pokemonMapper.js` and updated all references to it in other files like `usePokemonData.js` or `useWhosThatPokemon` since it was no longer needed and instead changed those files to use our new hooks.
 
 ---
 
@@ -774,30 +782,32 @@ I want you to change the pokemon details page to also change it's text to the se
 
 Also translate hardcoded stuff such as (but not limited to) Play Cry for the cry-player, previous and next pokemon for the details-nav, the titles of each section in the details page, stats, favourite button, back-button, etc. The code currently follow WCAG, please try to keep it with the translations. Fall back to Rnglish translation if failure.
 ```
+
 I then followed up with
+
 ```
 This is good, but I do want to ask why do I not see translations for 1. the egg group types, 2. multiple games from the moves card (such as Xd, Colosseum, Legends Za, Blue Japan, Red Green Japan, Brilliant Diamond Shining Pearl, etc for Bulbasaur) 3. Game names under sprites and cry card (such as pokemon showdown for Bulbasaur)
 ```
 
-
 - **What it produced & what I changed:** I will indicate what I changed personally.
-1. DataStatus.jsx:                Added errortext and retry text parameters to support localization
-2. EvolutionChain.jsx:            Replaced hardcoded english text with translated texts/labels depending on selected language.
-3. dataUrl.jsx:                   Fixed "ja-hrkt" capitalization AND updated LIST_QUERY for new localization
-4. detailConstants.js:            Removed hardcoded english labels for details page constants to be localized
-5. languages.js:                  Fixed "ja-hrkt" capitalization
-6. useEvolutionChain.js:          TBD
-7. useLocalisedPokemon.js:        `pokemon` as function param instead of `id` AND including eggGroups/description in its memo
-8. useLocalisedPokemon.text.jsx:  Testing pokemon details changing when selecting different langauges.
-9. useResourceNames.js:           Fixed "ja-hrkt" capitalization plus adding egg-groups.
-10. useResourceNames.text.jsx:    Test resource changes.
-11. en/fr/ja.json:                Added hardcoded values for details page
-12. DetailPage.jsx:               Replaced all labels and info to display the selected language.
-13. localisation.js               Makes sure the codes and localization names match
-14. moveUtils.js                  Updated with new games and updated getVersionGroups logic
-15. moveUtils.test.js             Test ordering of games.
-16. pokemonMapper.js              Updated logic
-17. pokemonMapper.text.js         Tests evolution chain and pokedex description for different languages.
+
+1. DataStatus.jsx: Added errortext and retry text parameters to support localization
+2. EvolutionChain.jsx: Replaced hardcoded english text with translated texts/labels depending on selected language.
+3. dataUrl.jsx: Fixed "ja-hrkt" capitalization AND updated LIST_QUERY for new localization
+4. detailConstants.js: Removed hardcoded english labels for details page constants to be localized
+5. languages.js: Fixed "ja-hrkt" capitalization
+6. useEvolutionChain.js: TBD
+7. useLocalisedPokemon.js: `pokemon` as function param instead of `id` AND including eggGroups/description in its memo
+8. useLocalisedPokemon.text.jsx: Testing pokemon details changing when selecting different langauges.
+9. useResourceNames.js: Fixed "ja-hrkt" capitalization plus adding egg-groups.
+10.   useResourceNames.text.jsx: Test resource changes.
+11.   en/fr/ja.json: Added hardcoded values for details page
+12.   DetailPage.jsx: Replaced all labels and info to display the selected language.
+13.   localisation.js Makes sure the codes and localization names match
+14.   moveUtils.js Updated with new games and updated getVersionGroups logic
+15.   moveUtils.test.js Test ordering of games.
+16.   pokemonMapper.js Updated logic
+17.   pokemonMapper.text.js Tests evolution chain and pokedex description for different languages.
 
 ---
 
@@ -814,7 +824,6 @@ This is good, but I do want to ask why do I not see translations for 1. the egg 
 ```
 Some updates to main has happened. There are now duplicate constants in each of the 3 json files for languages. Please prune them so both uses come from a single constant instead of duplicates
 ```
-
 
 - **What it produced & what I changed:** At first I manually was fixing conflicting issues founded between my changes and Wingfung's changes regarding localization. I then asked AI to resolve the rest of the duplicate issues itself.
 
@@ -834,7 +843,6 @@ Some updates to main has happened. There are now duplicate constants in each of 
 Help me fix these performance issues from the browsing page. I will provice what the Console says:
 <pasted console errors and warnings from detail and browsing page>
 ```
-
 
 - **What it produced & what I changed:** Kept GraphQL failures from cascading and fixed the issues where the contents of the page would not load.
 
@@ -897,3 +905,30 @@ follow-up prompts:
 ```
 
 - **What it produced & what I changed:** It explained that from 50em, the header used a `1fr auto 1fr` grid, which gives the search area only half the leftover space, and that `min-width: 0` on `.site-header__actions` let it overflow into the nav. It changed the grid to `auto 1fr auto` and moved both header breakpoints from 50em to 62em, so the wrapped layout is used until everything fits on one line. I tested the breakpoint in French, since it has the longest labels. For the Chrome warning, it explained that form fields need an `id` or `name` for autofill. It checked every `<input>` and `<select>` in the project, and the ones missing both were the favourite checkbox in `PokemonCard.jsx` and the MultiSelect checkboxes. Since those repeat on the page, I gave them a shared `name` instead of an `id`. The Detail Page fixes (the version select and the favourite checkbox) were passed to the teammate who owns that page.
+
+---
+
+## Log
+
+### #35 - Header Overlap and Form Field Warnings
+
+- **Date:** 2026-12-03
+- **Member:** Wingfung Hu
+- **Tool / model:** GitHub Copilot in VS Code
+- **Files:** `useCluesGame.js`, `useGuessAutocomplete.js`, `GamePage.jsx`, `pokemonUtils.js`
+- **Prompt (verbatim):**
+
+```
+So I have some issues:
+
+The current pokemonclues game guesses doesn't accept Japanese guesses, and the autofill
+feature doesnt' appear for japanese in any scenario (ex. typing English/Japanese doesn't work).
+
+Also, submitting a blank response for the first guess of any round in japanese translation mode always submits bulbasaur, and history of guesses only shows english version (same for the win message).
+
+When guessing pokemon names with spaces, the guess history displays the non-pretty version (Mr-mime instead of Mr. Mime), and this happens to other pokemon's where the names have added characters (ex. Farfetch'd).
+
+Could you please help me fix these issues?
+```
+
+- **What it produced & what I changed:** It found that normalize removed every non-Latin character, causing Japanese Pokémon names to normalize to an empty string. That also let a blank guess match the first Pokémon. It updated normalization to retain Unicode letters and numbers, ignore Latin accents and punctuation, and treat hiragana and katakana as equivalent while preserving voiced kana. The autocomplete now blocks blank guesses and submits the canonical name alongside the localized label. The clue game uses the canonical name for answer checking and the localized label in guess history. Both correct and incorrect feedback now display the localized answer.

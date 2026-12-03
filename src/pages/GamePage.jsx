@@ -77,6 +77,10 @@ function GamePage() {
 
    const pointsAvailable = cluesGame.clueCount - cluesGame.guesses.length;
    const guesses = cluesGame.guesses;
+   const cluesPokemonDisplayName = cluesGame.currentPokemon
+      ? (getLocalised(cluesGame.currentPokemon.names, i18n.resolvedLanguage) ??
+        cluesGame.currentPokemon.name)
+      : ""; // AI-assisted - see AI-USAGE.md #35
 
    if (status !== "ok") {
       return (
@@ -384,7 +388,7 @@ function GamePage() {
                      >
                         {cluesGame.isCorrect
                            ? t("games.clues.correct", {
-                                name: cluesGame.currentPokemon.name,
+                                name: cluesPokemonDisplayName, // AI-assisted - see AI-USAGE.md #35
                                 points: cluesGame.pointsEarnedThisRound,
                                 suffix:
                                    cluesGame.pointsEarnedThisRound === 1
@@ -392,11 +396,7 @@ function GamePage() {
                                       : "s",
                              })
                            : t("games.clues.incorrect", {
-                                name:
-                                   getLocalised(
-                                      cluesGame.currentPokemon.names,
-                                      i18n.resolvedLanguage,
-                                   ) ?? cluesGame.currentPokemon.name,
+                                name: cluesPokemonDisplayName, // AI-assisted - see AI-USAGE.md #35
                              })}
                      </p>
                   )}
