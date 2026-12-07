@@ -26,10 +26,10 @@
    "filters": {
       "heading": "Filtres",
       "tagline": "Attrapez-les tous !",
-      "generation": "Génération",
-      "type": "Type",
-      "category": "Catégorie",
-      "sort": "Trier",
+      "generation": "Génération ",
+      "type": "Type ",
+      "category": "Catégorie ",
+      "sort": "Trier ",
       "reset": "Effacer les filtres",
       "types": {
          "normal": "Normal",

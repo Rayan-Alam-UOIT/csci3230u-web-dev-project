@@ -1,6 +1,6 @@
 // AI-assisted - see AI-USAGE.md #<18, 21, 30, 31>
 
-import { useParams, Link, useLocation } from "react-router-dom";
+import { useParams, Link, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import DataStatus from "../components/DataStatus";
 import { BASE_STAT_ROWS, SPRITE_GROUPS, SPRITE_VARIANTS } from "../constants/detailConstants";
@@ -13,7 +13,7 @@ import { usePokemonNavigation } from "../hooks/usePokemonNavigation";
 import { useResourceLabel } from "../hooks/useResourceNames";
 import { titleCase } from "../utils/pokemonUtils";
 import EvolutionChain from "../components/EvolutionChain";
-import { useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useState } from "react";
 import {
    MOVE_METHOD_ORDER,
    getVersionGroups,
@@ -25,9 +25,35 @@ function DetailPage() {
    useDocumentTitle(t("detail.documentTitle"));
    const { id } = useParams();
    const location = useLocation(); // AI-assisted
+   const navigate = useNavigate();
 
    const { pokemon: pokemonData, previousPokemon, nextPokemon, status, retry } =
       usePokemonNavigation(id, location.state?.navigationIds); // AI-assisted
+   const scrollY = location.state?.scrollY;
+   useLayoutEffect(() => {
+      if (status === "ok" && typeof scrollY === "number") {
+         window.scrollTo(0, scrollY);
+      }
+   }, [id, scrollY, status]);
+
+   const navigateToPokemon = (event, pokemonId) => {
+      if (
+         event.defaultPrevented ||
+         event.button !== 0 ||
+         event.metaKey ||
+         event.ctrlKey ||
+         event.shiftKey ||
+         event.altKey
+      ) {
+         return;
+      }
+
+      event.preventDefault();
+      navigate(`/pokemon/${pokemonId}`, {
+         state: { ...location.state, scrollY: window.scrollY },
+      });
+   };
+
    const pokemon = useLocalisedPokemon(pokemonData);
    const { isFavourite, toggleFavourite } = useFavourites();
    const { play: playCry, isPlaying, fillRef } = useCry(pokemon?.cryUrl);
@@ -560,6 +586,7 @@ const { visibleGroups } = methodsWithMoves.reduce(
                   to={`/pokemon/${previousPokemon.id}`}
                   className="nav-prev"
                   state={location.state}
+                  onClick={(event) => navigateToPokemon(event, previousPokemon.id)}
                >
                   &larr; {t("detail.previousPokemon")}
                </Link>
@@ -570,6 +597,7 @@ const { visibleGroups } = methodsWithMoves.reduce(
                   to={`/pokemon/${nextPokemon.id}`}
                   className="nav-next"
                   state={location.state}
+                  onClick={(event) => navigateToPokemon(event, nextPokemon.id)}
                >
                   {t("detail.nextPokemon")} &rarr;
                </Link>
