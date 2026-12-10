@@ -96,6 +96,14 @@ You can use any terminal: Terminal on macOS/Linux, Command Prompt or PowerShell 
 ```
 5. Open the localhost link shown in your terminal in your browser.
 
+## Internationalisation
+
+PokéWeb is available in English, French, and Japanese. Use the language switcher in the top-right corner to change languages. Both the page text and the Pokémon data are translated, so you can browse Pokémon, view their details, save favourites, and test your knowledge with the games in any of the three languages.
+
+![PokéWeb displayed in another language](public/images/translate.png)
+
+Watch a video explaining how internationalisation was implemented: [Make Your React App Multilingual in 1 Minute 🌏 (Square)](https://youtube.com/shorts/OQ3P1w3o07M?feature=share)
+
 ## Testing
 
 Run the project's component tests using Vitest:
